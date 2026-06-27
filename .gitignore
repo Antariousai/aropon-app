@@ -1,0 +1,41 @@
+# Environment
+.env
+.env.local
+.env.*.local
+aropon-rn/.env
+supabase/.env
+
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Native
+ios/
+android/
+.kotlin/
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# OS / IDE
+.DS_Store
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.idea/
+.vscode/
+
+# TypeScript
+*.tsbuildinfo

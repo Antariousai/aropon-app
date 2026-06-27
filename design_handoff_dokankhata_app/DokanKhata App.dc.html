@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#0A6EB4">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0A6EB4"/>
+    <rect x="470" y="250" width="260" height="300" rx="56" fill="#ffffff"/>
+    <path d="M520 360 530 320 670 320 680 360z" fill="#ff6b6b"/>
+    <rect x="525" y="360" width="150" height="150" rx="10" fill="#ffd27d"/>
+    <rect x="575" y="420" width="50" height="90" rx="6" fill="#0A6EB4"/>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  .dkph{font-family:'Outfit',sans-serif;}
+  .bn{font-family:'Hind Siliguri',sans-serif;}
+  .dkscr::-webkit-scrollbar{display:none;}
+</style>
+</helmet>
+
+<!-- ============ 01 LANGUAGE ============ -->
+<div style="position:absolute;left:60px;top:60px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">01</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">ভাষা নির্বাচন</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Language</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:linear-gradient(180deg,#f4faf5,#eef4ef);border-radius:40px;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#1a2b20;flex:0 0 auto;">
+        <span class="dkph" style="font-weight:700;font-size:13px;">9:41</span>
+        <div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#1a2b20"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(26,43,32,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#1a2b20;border-radius:1px;"></div></div></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:0 30px;">
+        <div style="flex:0 0 auto;margin-top:54px;width:92px;height:92px;border-radius:28px;background:linear-gradient(145deg,var(--brandL,#3aa3d8),var(--brand,#0A6EB4));display:flex;align-items:center;justify-content:center;box-shadow:0 22px 44px -16px rgba(30,142,62,.7);">
+          <svg viewBox="0 0 24 24" width="50" height="50"><path d="M3.8 9 5 5h14l1.2 4z" fill="#fff" opacity=".95"/><rect x="4.4" y="9" width="15.2" height="11" rx="1.4" fill="#fff"/><rect x="9.4" y="13" width="5.2" height="7" rx=".6" fill="var(--brand,#0A6EB4)"/></svg>
+        </div>
+        <div class="bn" style="font-weight:700;font-size:27px;color:#1d2c23;margin-top:22px;letter-spacing:-.5px;white-space:nowrap;">{{ appName }}</div>
+        <div class="bn" style="font-weight:500;font-size:14px;color:#6d8275;margin-top:6px;text-align:center;line-height:1.5;">আপনার দোকানের ডিজিটাল হিসাব<br>সহজ · অফলাইন · বাংলায়</div>
+
+        <div class="bn" style="font-weight:600;font-size:12px;color:#90a399;margin-top:46px;margin-bottom:14px;align-self:flex-start;letter-spacing:.3px;">ভাষা নির্বাচন করুন · Choose language</div>
+        <div style="width:100%;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--brand,#0A6EB4);border-radius:18px;padding:17px 18px;box-shadow:0 12px 26px -18px rgba(30,142,62,.6);">
+            <span style="font-size:26px;">🇧🇩</span>
+            <div style="flex:1;"><div class="bn" style="font-weight:700;font-size:17px;color:#22332a;">বাংলা</div><div class="dkph" style="font-weight:500;font-size:12px;color:#7d9087;">Bangla</div></div>
+            <div style="width:24px;height:24px;border-radius:50%;background:var(--brand,#0A6EB4);display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 6.5"/></svg></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #e7ece8;border-radius:18px;padding:17px 18px;">
+            <span style="font-size:26px;">🇬🇧</span>
+            <div style="flex:1;"><div class="dkph" style="font-weight:700;font-size:17px;color:#22332a;">English</div><div class="dkph" style="font-weight:500;font-size:12px;color:#9aa89e;">ইংরেজি</div></div>
+            <div style="width:24px;height:24px;border-radius:50%;border:2px solid #d8e0da;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="flex:0 0 auto;padding:0 30px 34px;">
+        <div style="background:linear-gradient(120deg,var(--brand,#0A6EB4),var(--brandD,#0a5d97));border-radius:18px;padding:17px;text-align:center;box-shadow:0 16px 30px -14px rgba(21,127,52,.8);">
+          <span class="bn" style="font-weight:700;font-size:16.5px;color:#fff;">শুরু করুন →</span>
+        </div>
+        <div class="bn" style="text-align:center;font-weight:500;font-size:11.5px;color:#9aa89e;margin-top:14px;">পরে সেটিংস থেকে পরিবর্তন করা যাবে</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 02 OTP ============ -->
+<div style="position:absolute;left:512px;top:60px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">02</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">কোড যাচাই</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">OTP Verify</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#1a2b20;flex:0 0 auto;">
+        <span class="dkph" style="font-weight:700;font-size:13px;">9:41</span>
+        <div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#1a2b20"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(26,43,32,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#1a2b20;border-radius:1px;"></div></div></div>
+      </div>
+      <div style="padding:6px 26px 0;flex:0 0 auto;">
+        <div style="width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid #eceeec;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#33423a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+      </div>
+      <div style="flex:1;padding:22px 26px 0;">
+        <div class="bn" style="font-weight:700;font-size:24px;color:#1d2c23;">যাচাই করুন</div>
+        <div class="bn" style="font-weight:500;font-size:14px;color:#6d8275;margin-top:8px;line-height:1.55;">আপনার <span style="color:var(--brand,#0A6EB4);font-weight:700;">+৮৮০ ১৭১২-৩৪৫৬৭৮</span> নম্বরে<br>৬ সংখ্যার কোড পাঠানো হয়েছে।</div>
+        <div style="display:flex;gap:9px;margin-top:30px;">
+          <sc-for list="{{ otp }}" as="d" hint-placeholder-count="6">
+            <div style="flex:1;height:58px;border-radius:14px;background:{{ d.bg }};border:2px solid {{ d.border }};display:flex;align-items:center;justify-content:center;"><span class="bn" style="font-weight:700;font-size:24px;color:#1d2c23;">{{ d.v }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;">
+          <span class="bn" style="font-weight:500;font-size:13px;color:#8aa093;">কোড পাননি?</span>
+          <span class="bn" style="font-weight:700;font-size:13px;color:#b6bdb8;">আবার পাঠান ০:৪৫</span>
+        </div>
+      </div>
+      <div style="flex:0 0 auto;padding:0 22px;">
+        <div style="background:linear-gradient(120deg,var(--brand,#0A6EB4),var(--brandD,#0a5d97));border-radius:16px;padding:16px;text-align:center;box-shadow:0 16px 30px -14px rgba(21,127,52,.8);margin:0 4px 16px;">
+          <span class="bn" style="font-weight:700;font-size:16px;color:#fff;">যাচাই করুন</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:20px;">
+          <sc-for list="{{ keypad }}" as="k" hint-placeholder-count="12">
+            <div style="height:52px;display:flex;align-items:center;justify-content:center;"><span class="bn" style="font-weight:600;font-size:23px;color:#2b3a31;">{{ k }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 03 BUSINESS SETUP ============ -->
+<div style="position:absolute;left:964px;top:60px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">03</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">দোকান সেটআপ</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Setup</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="background:var(--brand,#0A6EB4);padding-bottom:18px;border-radius:0 0 24px 24px;flex:0 0 auto;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#fff;">
+          <span class="dkph" style="font-weight:700;font-size:13px;">9:41</span>
+          <div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div>
+        </div>
+        <div style="padding:4px 24px 0;">
+          <div class="bn" style="font-weight:700;font-size:19px;color:#fff;">দোকান সেটআপ</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+            <div style="height:5px;flex:1;border-radius:3px;background:#fff;"></div>
+            <div style="height:5px;flex:1;border-radius:3px;background:rgba(255,255,255,.35);"></div>
+            <div style="height:5px;flex:1;border-radius:3px;background:rgba(255,255,255,.35);"></div>
+            <span class="bn" style="font-weight:600;font-size:12px;color:rgba(255,255,255,.9);margin-left:4px;">ধাপ ১/৩</span>
+          </div>
+        </div>
+      </div>
+      <div class="dkscr" style="flex:1;overflow-y:auto;padding:22px 24px;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:88px;height:88px;border-radius:26px;background:#eef6f0;border:2px dashed #b9d6c4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand,#0A6EB4)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2L8 5h8l1.5 2h2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+            <span class="bn" style="font-weight:600;font-size:10px;color:#5e8a70;">লোগো যোগ করুন</span>
+          </div>
+        </div>
+        <div style="margin-top:24px;">
+          <div class="bn" style="font-weight:600;font-size:12.5px;color:#5c6f63;margin-bottom:7px;">দোকানের নাম *</div>
+          <div style="background:#fff;border:1.6px solid var(--brand,#0A6EB4);border-radius:14px;padding:14px 16px;box-shadow:0 8px 20px -16px rgba(30,142,62,.6);"><span class="bn" style="font-weight:600;font-size:15px;color:#22332a;">করিম স্টোর</span></div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="bn" style="font-weight:600;font-size:12.5px;color:#5c6f63;margin-bottom:7px;">মালিকের নাম *</div>
+          <div style="background:#fff;border:1.6px solid #e7ece8;border-radius:14px;padding:14px 16px;"><span class="bn" style="font-weight:500;font-size:15px;color:#22332a;">করিম উদ্দিন</span></div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="bn" style="font-weight:600;font-size:12.5px;color:#5c6f63;margin-bottom:9px;">ব্যবসার ধরন</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <sc-for list="{{ bizTypes }}" as="b" hint-placeholder-count="5">
+              <div style="padding:9px 15px;border-radius:11px;background:{{ b.bg }};border:1.6px solid {{ b.border }};"><span class="bn" style="font-weight:600;font-size:13px;color:{{ b.color }};">{{ b.label }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="bn" style="font-weight:600;font-size:12.5px;color:#5c6f63;margin-bottom:7px;">এলাকা / জেলা</div>
+          <div style="background:#fff;border:1.6px solid #e7ece8;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s6.4-5.4 6.4-11A6.4 6.4 0 0 0 5.6 10c0 5.6 6.4 11 6.4 11z" fill="#ff5a78"/><circle cx="12" cy="9.8" r="2.5" fill="#fff"/></svg><span class="bn" style="font-weight:500;font-size:15px;color:#22332a;">কুমিল্লা সদর</span></div>
+        </div>
+      </div>
+      <div style="flex:0 0 auto;padding:14px 24px 30px;background:#fff;border-top:1px solid #f0f2f0;">
+        <div style="background:linear-gradient(120deg,var(--brand,#0A6EB4),var(--brandD,#0a5d97));border-radius:16px;padding:16px;text-align:center;box-shadow:0 16px 30px -14px rgba(21,127,52,.8);">
+          <span class="bn" style="font-weight:700;font-size:16px;color:#fff;">পরবর্তী →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 04 HOME ============ -->
+<div style="position:absolute;left:60px;top:940px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">04</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">হোম</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Home · Dashboard</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:14px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 18px 0;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M3.8 9 5 5h14l1.2 4z" fill="#fff" opacity=".9"/><rect x="4.4" y="9" width="15.2" height="11" rx="1.2" fill="#fff"/><rect x="9.4" y="13" width="5.2" height="7" rx=".6" fill="var(--brand,#0A6EB4)"/></svg></div>
+            <div><div class="bn" style="font-weight:700;font-size:16px;color:#fff;line-height:1.1;">{{ shopName }}</div><div class="bn" style="font-weight:500;font-size:11px;color:rgba(255,255,255,.82);margin-top:1px;">২৮ জুন · শনিবার</div></div>
+          </div>
+          <div style="position:relative;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="20" height="20">{{ bellIco }}</svg><div style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#F9A825;border:1.5px solid var(--brand,#0A6EB4);"></div></div>
+        </div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:138px;left:0;right:0;bottom:72px;overflow-y:auto;padding:14px 16px 20px;">
+        <div style="background:linear-gradient(140deg,var(--brand,#0A6EB4),var(--brandD,#0a5d97) 62%,var(--brandDD,#074a78));border-radius:22px;padding:17px 19px;overflow:hidden;position:relative;box-shadow:0 18px 36px -22px rgba(21,127,52,.85);">
+          <div style="position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07);"></div>
+          <div style="display:flex;align-items:center;gap:7px;position:relative;"><svg viewBox="0 0 24 24" width="16" height="16">{{ cashIco }}</svg><span class="bn" style="font-weight:600;font-size:13px;color:rgba(255,255,255,.92);">নগদ আছে</span></div>
+          <div class="bn" style="font-weight:700;font-size:34px;color:#fff;line-height:1.05;margin-top:7px;position:relative;letter-spacing:-.5px;">৳ ৪২,৩৫০</div>
+          <div style="margin-top:9px;position:relative;"><span class="bn" style="font-weight:600;font-size:11px;color:#fff;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:20px;">আজ +৳ ৩,৪৫০ ↑</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px;">
+          <div style="background:#fff;border:1px solid #e3ece5;border-radius:18px;padding:13px 14px;box-shadow:0 10px 22px -18px rgba(30,80,45,.5);">
+            <div style="display:flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" width="17" height="17">{{ incomeIco }}</svg><span class="bn" style="font-weight:600;font-size:12.5px;color:#557163;">পাবেন</span></div>
+            <div class="bn" style="font-weight:700;font-size:22px;color:#2E7D32;margin-top:7px;line-height:1;">৳ ১৮,২০০</div>
+            <div class="bn" style="font-weight:500;font-size:10.5px;color:#8aa093;margin-top:5px;">২৩ জন খদ্দের</div>
+          </div>
+          <div style="background:#fff;border:1px solid #f0e2e2;border-radius:18px;padding:13px 14px;box-shadow:0 10px 22px -18px rgba(120,40,40,.4);">
+            <div style="display:flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" width="17" height="17">{{ expenseIco }}</svg><span class="bn" style="font-weight:600;font-size:12.5px;color:#9a6a6a;">দিবেন</span></div>
+            <div class="bn" style="font-weight:700;font-size:22px;color:#D32F2F;margin-top:7px;line-height:1;">৳ ৯,৫০০</div>
+            <div class="bn" style="font-weight:500;font-size:10.5px;color:#b89393;margin-top:5px;">৪ ডিলার · ১ কিস্তি</div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e9ede9;border-radius:18px;margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 8px 20px -18px rgba(30,60,40,.45);">
+          <sc-for list="{{ snapshot }}" as="s" hint-placeholder-count="4">
+            <div style="text-align:center;padding:12px 2px;position:relative;">
+              <div class="bn" style="font-weight:700;font-size:14.5px;color:{{ s.color }};line-height:1;">{{ s.val }}</div>
+              <div class="bn" style="font-weight:500;font-size:10px;color:#8a988e;margin-top:4px;">{{ s.label }}</div>
+              <sc-if value="{{ s.divider }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:0;top:24%;height:52%;width:1px;background:#eceeec;"></span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <div class="bn" style="font-weight:700;font-size:14px;color:#243a2c;margin:18px 4px 10px;">দ্রুত কাজ</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <sc-for list="{{ actions }}" as="a" hint-placeholder-count="6">
+            <div style="background:#fff;border:1px solid #e9ede9;border-radius:16px;padding:13px 6px 11px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 8px 18px -18px rgba(30,60,40,.5);">
+              <div style="width:44px;height:44px;border-radius:14px;background:{{ a.bg }};display:flex;align-items:center;justify-content:center;">{{ a.svg }}</div>
+              <span class="bn" style="font-weight:600;font-size:11px;color:#41584a;text-align:center;line-height:1.2;">{{ a.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:11px;margin-top:16px;background:linear-gradient(100deg,#fff8e9,#fef3da);border:1px solid #f6e2b4;border-radius:16px;padding:12px 14px;">
+          <div style="width:38px;height:38px;border-radius:11px;background:#F9A825;display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v5l3 1.8"/></svg></div>
+          <div style="flex:1;"><div class="bn" style="font-weight:700;font-size:13px;color:#8a5a06;">আজ কিস্তি দিতে হবে ৳ ১,২০০</div><div class="bn" style="font-weight:500;font-size:11px;color:#b08534;margin-top:1px;">ASA সমিতি · সাপ্তাহিক</div></div>
+        </div>
+
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin:18px 4px 9px;"><span class="bn" style="font-weight:700;font-size:14px;color:#243a2c;">সাম্প্রতিক লেনদেন</span><span class="bn" style="font-weight:600;font-size:11.5px;color:var(--brand,#0A6EB4);">সব দেখুন</span></div>
+        <div style="background:#fff;border:1px solid #e9ede9;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -18px rgba(30,60,40,.45);">
+          <sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid {{ r.border }};">
+              <div style="width:36px;height:36px;border-radius:11px;background:{{ r.bg }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{{ r.svg }}</div>
+              <div style="flex:1;min-width:0;"><div class="bn" style="font-weight:600;font-size:13px;color:#293c30;line-height:1.15;">{{ r.title }}</div><div class="bn" style="font-weight:500;font-size:10.5px;color:#94a399;margin-top:1px;">{{ r.sub }}</div></div>
+              <div style="text-align:right;"><div class="bn" style="font-weight:700;font-size:13.5px;color:{{ r.color }};line-height:1;">{{ r.amount }}</div><div class="bn" style="font-weight:500;font-size:9.5px;color:#aab6ac;margin-top:3px;">{{ r.time }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;bottom:0;height:72px;background:#fff;border-top:1px solid #ebefeb;display:flex;align-items:flex-start;justify-content:space-between;padding:8px 12px 0;z-index:24;box-shadow:0 -8px 22px -18px rgba(20,50,30,.35);">
+        <sc-for list="{{ homeNavL }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+        <div style="width:66px;flex:0 0 auto;"></div>
+        <sc-for list="{{ homeNavR }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+      </div>
+      <div style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#27a7e1,#1f8fc6);display:flex;align-items:center;justify-content:center;z-index:26;box-shadow:0 14px 26px -10px rgba(31,143,198,.8),0 0 0 5px #fff;"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:rgba(20,40,28,.2);z-index:30;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 05 PARTY LIST ============ -->
+<div style="position:absolute;left:512px;top:940px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">05</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">খদ্দের তালিকা</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Party Ledger</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:16px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="padding:2px 20px 0;"><div class="bn" style="font-weight:700;font-size:18px;color:#fff;">খাতা</div></div>
+        <div style="margin:13px 18px 0;background:rgba(255,255,255,.16);border-radius:13px;padding:4px;display:flex;gap:4px;">
+          <div style="flex:1;text-align:center;background:#fff;border-radius:10px;padding:8px;"><span class="bn" style="font-weight:700;font-size:13px;color:var(--brand,#0A6EB4);">খদ্দের</span></div>
+          <div style="flex:1;text-align:center;padding:8px;"><span class="bn" style="font-weight:600;font-size:13px;color:rgba(255,255,255,.92);">ডিলার</span></div>
+        </div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:150px;left:0;right:0;bottom:0;overflow-y:auto;padding:14px 16px 90px;">
+        <div style="background:linear-gradient(120deg,#eafaf2,#e0f5ea);border:1px solid #c6ecd6;border-radius:18px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;">
+          <div><div class="bn" style="font-weight:600;font-size:12px;color:#5a8a6c;">মোট পাবেন</div><div class="bn" style="font-weight:700;font-size:25px;color:#2E7D32;margin-top:3px;">৳ ১৮,২০০</div></div>
+          <div style="width:48px;height:48px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(30,120,60,.4);"><svg viewBox="0 0 24 24" width="28" height="28">{{ incomeIco }}</svg></div>
+        </div>
+        <div style="margin-top:13px;background:#fff;border:1px solid #e9ede9;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:9px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a7b3aa" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg><span class="bn" style="font-weight:500;font-size:13.5px;color:#a0aca3;">খদ্দের খুঁজুন...</span></div>
+
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ parties }}" as="p" hint-placeholder-count="6">
+            <div style="background:#fff;border:1px solid #e9ede9;border-radius:16px;padding:12px 13px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 18px -18px rgba(30,60,40,.5);">
+              <div style="width:46px;height:46px;border-radius:14px;background:{{ p.c }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><span class="bn" style="font-weight:700;font-size:18px;color:#fff;">{{ p.init }}</span></div>
+              <div style="flex:1;min-width:0;"><div class="bn" style="font-weight:700;font-size:14.5px;color:#28392f;">{{ p.name }}</div><div class="bn" style="font-weight:500;font-size:11px;color:#9aa89e;margin-top:2px;">{{ p.sub }}</div></div>
+              <div style="text-align:right;flex:0 0 auto;"><div class="bn" style="font-weight:700;font-size:15px;color:{{ p.col }};">{{ p.bal }}</div><div style="display:flex;align-items:center;gap:3px;justify-content:flex-end;margin-top:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1faa53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="bn" style="font-weight:600;font-size:10px;color:#1faa53;">মনে করান</span></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="position:absolute;right:18px;bottom:24px;z-index:26;background:linear-gradient(145deg,var(--brand,#0A6EB4),var(--brandD,#0a5d97));border-radius:18px;padding:13px 18px;display:flex;align-items:center;gap:7px;box-shadow:0 16px 28px -12px rgba(21,127,52,.8);"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="bn" style="font-weight:700;font-size:14px;color:#fff;">নতুন</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ 06 LEDGER DETAIL ============ -->
+<div style="position:absolute;left:964px;top:940px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">06</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">খাতার পাতা</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">You Gave / Got</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#f3f6f3;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:16px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:2px 18px 0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          <div style="width:42px;height:42px;border-radius:13px;background:#ff8a3d;display:flex;align-items:center;justify-content:center;"><span class="bn" style="font-weight:700;font-size:18px;color:#fff;">ক</span></div>
+          <div style="flex:1;"><div class="bn" style="font-weight:700;font-size:16px;color:#fff;">করিম ভাই</div><div class="bn" style="font-weight:500;font-size:11px;color:rgba(255,255,255,.85);margin-top:1px;">০১৭১২-৩৪৫৬৭৮</div></div>
+          <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L19 16l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;top:142px;left:16px;right:16px;z-index:18;background:#fff;border-radius:18px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 26px -18px rgba(30,80,45,.5);">
+        <div><div class="bn" style="font-weight:600;font-size:12.5px;color:#5a8a6c;">আপনি পাবেন</div><div class="bn" style="font-weight:700;font-size:27px;color:#2E7D32;margin-top:2px;">৳ ১,২৫০</div></div>
+        <div style="display:flex;gap:8px;">
+          <div style="width:42px;height:42px;border-radius:13px;background:#eafaf3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1faa53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15v10h-9l-4 3.5z"/></svg><span class="bn" style="font-weight:700;font-size:8px;color:#1faa53;">SMS</span></div>
+          <div style="width:42px;height:42px;border-radius:13px;background:#e3f7ec;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm4.4 9.5c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4 5 5 0 0 0 2.3.5 2 2 0 0 0 1.3-.9c.2-.4.2-.8.1-.9z"/></svg></div>
+        </div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:230px;left:0;right:0;bottom:88px;overflow-y:auto;padding:8px 16px 14px;">
+        <div class="bn" style="text-align:center;font-weight:600;font-size:11px;color:#9aa89e;margin:6px 0 12px;">— জুন ২০২৬ —</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <sc-for list="{{ ledger }}" as="t" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e9ede9;border-radius:14px;padding:11px 13px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:{{ t.color }};flex:0 0 auto;"></div>
+              <div style="flex:1;min-width:0;"><div class="bn" style="font-weight:600;font-size:13px;color:#28392f;">{{ t.note }}</div><div class="bn" style="font-weight:500;font-size:10.5px;color:#9aa89e;margin-top:2px;">{{ t.date }} · {{ t.type }}</div></div>
+              <div style="text-align:right;"><div class="bn" style="font-weight:700;font-size:14px;color:{{ t.color }};">{{ t.amount }}</div><div class="bn" style="font-weight:500;font-size:9.5px;color:#aab6ac;margin-top:3px;">ব্যাল {{ t.bal }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ebefeb;padding:13px 16px 24px;display:flex;gap:11px;z-index:24;">
+        <div style="flex:1;background:linear-gradient(120deg,#D32F2F,#b52525);border-radius:15px;padding:14px;text-align:center;box-shadow:0 12px 24px -12px rgba(211,47,47,.7);"><span class="bn" style="font-weight:700;font-size:15px;color:#fff;">দিলাম −</span></div>
+        <div style="flex:1;background:linear-gradient(120deg,#2E7D32,#1f6b27);border-radius:15px;padding:14px;text-align:center;box-shadow:0 12px 24px -12px rgba(46,125,50,.7);"><span class="bn" style="font-weight:700;font-size:15px;color:#fff;">পেলাম +</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 07 NEW SALE / AMOUNT PAD ============ -->
+<div style="position:absolute;left:60px;top:1820px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">07</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">নতুন বিক্রি</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Amount Pad</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#1a2b20;flex:0 0 auto;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#1a2b20"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(26,43,32,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#1a2b20;border-radius:1px;"></div></div></div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:4px 22px 0;flex:0 0 auto;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#33423a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        <span class="bn" style="font-weight:700;font-size:18px;color:#1d2c23;">নতুন বিক্রি</span>
+      </div>
+
+      <div style="text-align:center;padding:18px 0 14px;flex:0 0 auto;">
+        <div class="bn" style="font-weight:600;font-size:12px;color:#9aa89e;">বিক্রির পরিমাণ</div>
+        <div class="bn" style="font-weight:700;font-size:46px;color:#1d2c23;margin-top:4px;letter-spacing:-1px;">৳ ৩৫০<span style="color:var(--brand,#0A6EB4);font-weight:400;animation:none;">|</span></div>
+      </div>
+
+      <div style="padding:0 22px;flex:0 0 auto;">
+        <div style="display:flex;background:#eef3ef;border-radius:14px;padding:4px;gap:4px;">
+          <div style="flex:1;text-align:center;padding:9px;"><span class="bn" style="font-weight:600;font-size:14px;color:#7d9087;">নগদ</span></div>
+          <div style="flex:1;text-align:center;background:var(--brand,#0A6EB4);border-radius:11px;padding:9px;box-shadow:0 6px 14px -6px rgba(30,142,62,.7);"><span class="bn" style="font-weight:700;font-size:14px;color:#fff;">বাকি</span></div>
+        </div>
+        <div style="margin-top:12px;background:#fff;border:1.4px solid #e7ece8;border-radius:14px;padding:10px 13px;display:flex;align-items:center;gap:11px;">
+          <div style="width:38px;height:38px;border-radius:12px;background:#ff8a3d;display:flex;align-items:center;justify-content:center;"><span class="bn" style="font-weight:700;font-size:16px;color:#fff;">ক</span></div>
+          <div style="flex:1;"><div class="bn" style="font-weight:700;font-size:14px;color:#28392f;">করিম ভাই</div><div class="bn" style="font-weight:500;font-size:10.5px;color:#9aa89e;">বর্তমান বাকি ৳ ৯০০</div></div>
+          <span class="bn" style="font-weight:600;font-size:12px;color:var(--brand,#0A6EB4);">পরিবর্তন</span>
+        </div>
+        <div style="display:flex;gap:7px;margin-top:11px;overflow:hidden;">
+          <sc-for list="{{ payMethods }}" as="m" hint-placeholder-count="4">
+            <div style="flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:11px;background:{{ m.bg }};border:1.4px solid {{ m.border }};"><span style="width:9px;height:9px;border-radius:50%;background:{{ m.dot }};"></span><span class="bn" style="font-weight:600;font-size:12px;color:{{ m.color }};">{{ m.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);align-content:center;padding:6px 30px 0;">
+        <sc-for list="{{ saleKeys }}" as="k" hint-placeholder-count="12">
+          <div style="display:flex;align-items:center;justify-content:center;padding:11px;"><span class="bn" style="font-weight:600;font-size:25px;color:#2b3a31;">{{ k }}</span></div>
+        </sc-for>
+      </div>
+
+      <div style="flex:0 0 auto;padding:6px 22px 26px;">
+        <div style="background:linear-gradient(120deg,var(--brand,#0A6EB4),var(--brandD,#0a5d97));border-radius:16px;padding:16px;text-align:center;box-shadow:0 16px 30px -14px rgba(21,127,52,.8);"><span class="bn" style="font-weight:700;font-size:16px;color:#fff;">সংরক্ষণ করুন · ৳ ৩৫০</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 08 CASHBOOK ============ -->
+<div style="position:absolute;left:512px;top:1820px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">08</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">ক্যাশবুক</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Cashbook</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:14px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="padding:2px 20px 0;"><div class="bn" style="font-weight:700;font-size:18px;color:#fff;">হিসাব</div></div>
+        <div style="margin:12px 16px 0;display:flex;gap:6px;overflow:hidden;">
+          <div style="flex:0 0 auto;background:#fff;border-radius:20px;padding:7px 14px;"><span class="bn" style="font-weight:700;font-size:12.5px;color:var(--brand,#0A6EB4);">ক্যাশবুক</span></div>
+          <div style="flex:0 0 auto;background:rgba(255,255,255,.16);border-radius:20px;padding:7px 14px;"><span class="bn" style="font-weight:600;font-size:12.5px;color:#fff;">আয়-ব্যয়</span></div>
+          <div style="flex:0 0 auto;background:rgba(255,255,255,.16);border-radius:20px;padding:7px 14px;"><span class="bn" style="font-weight:600;font-size:12.5px;color:#fff;">বাকি</span></div>
+          <div style="flex:0 0 auto;background:rgba(255,255,255,.16);border-radius:20px;padding:7px 14px;"><span class="bn" style="font-weight:600;font-size:12.5px;color:#fff;">রিপোর্ট</span></div>
+        </div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:150px;left:0;right:0;bottom:130px;overflow-y:auto;padding:14px 16px 14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px;">
+          <div style="display:flex;align-items:center;gap:8px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c6f63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="bn" style="font-weight:700;font-size:14px;color:#33423a;">আজ · ২৮ জুন</span></div>
+          <span class="bn" style="font-weight:600;font-size:12px;color:var(--brand,#0A6EB4);">পরিবর্তন</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px;">
+          <div style="background:#eafaf3;border:1px solid #cfeede;border-radius:14px;padding:11px;text-align:center;"><div class="bn" style="font-weight:500;font-size:10.5px;color:#5a8a6c;">জমা</div><div class="bn" style="font-weight:700;font-size:15px;color:#2E7D32;margin-top:3px;">৳ ১০,৫</div></div>
+          <div style="background:#fdeef1;border:1px solid #f6d6dd;border-radius:14px;padding:11px;text-align:center;"><div class="bn" style="font-weight:500;font-size:10.5px;color:#9a6a6a;">খরচ</div><div class="bn" style="font-weight:700;font-size:15px;color:#D32F2F;margin-top:3px;">৳ ৮,০</div></div>
+          <div style="background:#eef4fb;border:1px solid #d6e4f3;border-radius:14px;padding:11px;text-align:center;"><div class="bn" style="font-weight:500;font-size:10.5px;color:#5b7491;">নিট</div><div class="bn" style="font-weight:700;font-size:15px;color:#1f6f99;margin-top:3px;">+২,৫</div></div>
+        </div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px;">
+          <sc-for list="{{ cashRows }}" as="c" hint-placeholder-count="5">
+            <div style="background:#fff;border:1px solid #e9ede9;border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:11px;box-shadow:0 8px 18px -18px rgba(30,60,40,.5);">
+              <div style="width:36px;height:36px;border-radius:11px;background:{{ c.bg }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{{ c.svg }}</div>
+              <div style="flex:1;min-width:0;"><div class="bn" style="font-weight:600;font-size:13px;color:#28392f;">{{ c.title }}</div><div class="bn" style="font-weight:500;font-size:10.5px;color:#9aa89e;margin-top:1px;">{{ c.sub }}</div></div>
+              <div style="text-align:right;"><div class="bn" style="font-weight:700;font-size:13.5px;color:{{ c.col }};">{{ c.amt }}</div><div class="bn" style="font-weight:500;font-size:9.5px;color:#aab6ac;margin-top:3px;">ব্যাল {{ c.bal }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;bottom:72px;padding:10px 16px;background:linear-gradient(180deg,rgba(250,250,250,0),#FAFAFA 40%);z-index:22;">
+        <div style="background:#fff;border:1.6px solid var(--brand,#0A6EB4);border-radius:15px;padding:13px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 24px -16px rgba(30,142,62,.6);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand,#0A6EB4)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span class="bn" style="font-weight:700;font-size:14.5px;color:var(--brand,#0A6EB4);">দিন শেষের হিসাব মিলান</span></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:72px;background:#fff;border-top:1px solid #ebefeb;display:flex;align-items:flex-start;justify-content:space-between;padding:8px 12px 0;z-index:24;">
+        <sc-for list="{{ acctNavL }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+        <div style="width:66px;flex:0 0 auto;"></div>
+        <sc-for list="{{ acctNavR }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+      </div>
+      <div style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#27a7e1,#1f8fc6);display:flex;align-items:center;justify-content:center;z-index:26;box-shadow:0 14px 26px -10px rgba(31,143,198,.8),0 0 0 5px #fff;"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 09 REPORTS ============ -->
+<div style="position:absolute;left:964px;top:1820px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">09</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">রিপোর্ট</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Reports · P&L</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:14px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 20px 0;"><div class="bn" style="font-weight:700;font-size:18px;color:#fff;">রিপোর্ট</div><div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:20px;padding:6px 12px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13M7 8l5-5 5 5"/></svg><span class="bn" style="font-weight:600;font-size:11.5px;color:#fff;">শেয়ার</span></div></div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:108px;left:0;right:0;bottom:72px;overflow-y:auto;padding:14px 16px 18px;">
+        <div style="display:flex;gap:7px;">
+          <div style="background:var(--brand,#0A6EB4);border-radius:20px;padding:7px 15px;"><span class="bn" style="font-weight:700;font-size:12.5px;color:#fff;">এই সপ্তাহ</span></div>
+          <div style="background:#fff;border:1px solid #e7ece8;border-radius:20px;padding:7px 15px;"><span class="bn" style="font-weight:600;font-size:12.5px;color:#5c6f63;">আজ</span></div>
+          <div style="background:#fff;border:1px solid #e7ece8;border-radius:20px;padding:7px 15px;"><span class="bn" style="font-weight:600;font-size:12.5px;color:#5c6f63;">এই মাস</span></div>
+          <div style="background:#fff;border:1px solid #e7ece8;border-radius:20px;padding:7px 15px;"><span class="bn" style="font-weight:600;font-size:12.5px;color:#5c6f63;">কাস্টম</span></div>
+        </div>
+
+        <div style="margin-top:14px;background:linear-gradient(140deg,#1f6b27,#2E7D32);border-radius:20px;padding:18px;box-shadow:0 18px 36px -22px rgba(46,125,50,.8);">
+          <div class="bn" style="font-weight:600;font-size:12.5px;color:rgba(255,255,255,.85);">এই সপ্তাহের লাভ</div>
+          <div class="bn" style="font-weight:700;font-size:36px;color:#fff;line-height:1.05;margin-top:4px;">৳ ১২,৪৫০</div>
+          <div style="display:flex;gap:14px;margin-top:13px;">
+            <div><div class="bn" style="font-weight:500;font-size:10.5px;color:rgba(255,255,255,.75);">বিক্রি</div><div class="bn" style="font-weight:700;font-size:14px;color:#fff;">৳ ৫৮,৪</div></div>
+            <div style="width:1px;background:rgba(255,255,255,.25);"></div>
+            <div><div class="bn" style="font-weight:500;font-size:10.5px;color:rgba(255,255,255,.75);">ক্রয়</div><div class="bn" style="font-weight:700;font-size:14px;color:#fff;">৳ ৩৮,২</div></div>
+            <div style="width:1px;background:rgba(255,255,255,.25);"></div>
+            <div><div class="bn" style="font-weight:500;font-size:10.5px;color:rgba(255,255,255,.75);">খরচ</div><div class="bn" style="font-weight:700;font-size:14px;color:#fff;">৳ ৭,৭</div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:13px;background:#fff;border:1px solid #e9ede9;border-radius:18px;padding:15px 16px;box-shadow:0 8px 20px -18px rgba(30,60,40,.45);">
+          <div class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">দৈনিক বিক্রি</div>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:7px;height:108px;margin-top:14px;">
+            <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                <div style="width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--brandL,#3aa3d8),var(--brand,#0A6EB4));height:{{ b.h }}%;"></div>
+                <span class="bn" style="font-weight:600;font-size:9px;color:#9aa89e;">{{ b.d }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="margin-top:13px;background:#fff;border:1px solid #e9ede9;border-radius:18px;padding:15px 16px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 20px -18px rgba(30,60,40,.45);">
+          <div style="width:96px;height:96px;border-radius:50%;background:conic-gradient(#ff5a78 0 38%,#27a7e1 38% 64%,#ffc24b 64% 84%,#8b5cf6 84% 100%);display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><div style="width:56px;height:56px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;"><span class="bn" style="font-weight:700;font-size:14px;color:#33423a;">৳ ৭.৭</span><span class="bn" style="font-weight:500;font-size:8px;color:#9aa89e;">খরচ</span></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:#ff5a78;"></span><span class="bn" style="font-weight:600;font-size:11.5px;color:#5c6f63;flex:1;">দোকান ভাড়া</span><span class="bn" style="font-weight:700;font-size:11.5px;color:#33423a;">৩৮%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:#27a7e1;"></span><span class="bn" style="font-weight:600;font-size:11.5px;color:#5c6f63;flex:1;">বেতন</span><span class="bn" style="font-weight:700;font-size:11.5px;color:#33423a;">২৬%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:#ffc24b;"></span><span class="bn" style="font-weight:600;font-size:11.5px;color:#5c6f63;flex:1;">বিদ্যুৎ</span><span class="bn" style="font-weight:700;font-size:11.5px;color:#33423a;">২০%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:#8b5cf6;"></span><span class="bn" style="font-weight:600;font-size:11.5px;color:#5c6f63;flex:1;">পরিবহন</span><span class="bn" style="font-weight:700;font-size:11.5px;color:#33423a;">১৬%</span></div>
+          </div>
+        </div>
+
+        <div class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;margin:16px 4px 9px;">সেরা ৫ খদ্দের</div>
+        <div style="background:#fff;border:1px solid #e9ede9;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -18px rgba(30,60,40,.45);">
+          <sc-for list="{{ topCust }}" as="c" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid #f0f3f0;">
+              <div style="width:34px;height:34px;border-radius:10px;background:{{ c.c }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;"><span class="bn" style="font-weight:700;font-size:15px;color:#fff;">{{ c.init }}</span></div>
+              <span class="bn" style="font-weight:600;font-size:13px;color:#28392f;flex:1;">{{ c.name }}</span>
+              <span class="bn" style="font-weight:700;font-size:13.5px;color:#2E7D32;">{{ c.amt }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;bottom:0;height:72px;background:#fff;border-top:1px solid #ebefeb;display:flex;align-items:flex-start;justify-content:space-between;padding:8px 12px 0;z-index:24;">
+        <sc-for list="{{ acctNavL }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+        <div style="width:66px;flex:0 0 auto;"></div>
+        <sc-for list="{{ acctNavR }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+      </div>
+      <div style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#27a7e1,#1f8fc6);display:flex;align-items:center;justify-content:center;z-index:26;box-shadow:0 14px 26px -10px rgba(31,143,198,.8),0 0 0 5px #fff;"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    </div>
+  </div>
+</div>
+<!-- ============ 10 INVENTORY ============ -->
+<div style="position:absolute;left:60px;top:2700px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">10</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">মালামাল</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Inventory</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:16px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 20px 0;"><div class="bn" style="font-weight:700;font-size:18px;color:#fff;">মালামাল</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+        <div style="margin:13px 18px 0;background:rgba(255,255,255,.16);border-radius:13px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;">
+          <div><div class="bn" style="font-weight:500;font-size:11px;color:rgba(255,255,255,.85);">মোট স্টকের মূল্য</div><div class="bn" style="font-weight:700;font-size:20px;color:#fff;margin-top:2px;">৳ ৮৪,৫০০</div></div>
+          <div style="background:#F9A825;border-radius:10px;padding:6px 11px;"><span class="bn" style="font-weight:700;font-size:11px;color:#fff;">২ পণ্যের স্টক কম</span></div>
+        </div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:182px;left:0;right:0;bottom:72px;overflow-y:auto;padding:14px 16px 14px;">
+        <div style="background:#fff;border:1px solid #e9ede9;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:9px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a7b3aa" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg><span class="bn" style="font-weight:500;font-size:13.5px;color:#a0aca3;flex:1;">পণ্য খুঁজুন...</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand,#0A6EB4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="4" rx="2"/><rect x="5.5" y="11" width="13" height="4" rx="2"/><rect x="9" y="18" width="6" height="3" rx="1.5"/></svg></div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:13px;">
+          <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+            <div style="background:#fff;border:1px solid #e9ede9;border-radius:15px;padding:11px 13px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 18px -18px rgba(30,60,40,.5);">
+              <div style="width:46px;height:46px;border-radius:13px;background:{{ p.bg }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{{ p.svg }}</div>
+              <div style="flex:1;min-width:0;"><div class="bn" style="font-weight:700;font-size:14px;color:#28392f;">{{ p.name }}</div><div style="display:flex;align-items:center;gap:7px;margin-top:3px;"><span class="bn" style="font-weight:600;font-size:11.5px;color:{{ p.qtyCol }};">{{ p.qty }}</span><sc-if value="{{ p.low }}" hint-placeholder-val=""><span class="bn" style="font-weight:700;font-size:9px;color:#D32F2F;background:#fdeef1;padding:2px 7px;border-radius:6px;">স্টক কম</span></sc-if></div></div>
+              <div style="text-align:right;"><div class="bn" style="font-weight:700;font-size:14px;color:#33423a;">{{ p.price }}</div><div class="bn" style="font-weight:500;font-size:9.5px;color:#aab6ac;margin-top:2px;">বিক্রয় মূল্য</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="position:absolute;right:18px;bottom:88px;z-index:26;background:linear-gradient(145deg,var(--brand,#0A6EB4),var(--brandD,#0a5d97));border-radius:18px;padding:13px 18px;display:flex;align-items:center;gap:7px;box-shadow:0 16px 28px -12px rgba(21,127,52,.8);"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="bn" style="font-weight:700;font-size:14px;color:#fff;">পণ্য</span></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:72px;background:#fff;border-top:1px solid #ebefeb;display:flex;align-items:flex-start;justify-content:space-between;padding:8px 12px 0;z-index:24;">
+        <sc-for list="{{ invNavL }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+        <div style="width:66px;flex:0 0 auto;"></div>
+        <sc-for list="{{ invNavR }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+      </div>
+      <div style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#27a7e1,#1f8fc6);display:flex;align-items:center;justify-content:center;z-index:27;box-shadow:0 14px 26px -10px rgba(31,143,198,.8),0 0 0 5px #fff;"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 11 LOANS ============ -->
+<div style="position:absolute;left:512px;top:2700px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">11</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">লোন ও কিস্তি</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">Loans</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:16px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:2px 18px 0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          <div class="bn" style="font-weight:700;font-size:18px;color:#fff;">লোন ও কিস্তি</div>
+        </div>
+        <div style="margin:13px 18px 0;background:rgba(255,255,255,.16);border-radius:13px;padding:4px;display:flex;gap:4px;">
+          <div style="flex:1;text-align:center;background:#fff;border-radius:10px;padding:8px;"><span class="bn" style="font-weight:700;font-size:13px;color:var(--brand,#0A6EB4);">চলমান (২)</span></div>
+          <div style="flex:1;text-align:center;padding:8px;"><span class="bn" style="font-weight:600;font-size:13px;color:#fff;">পরিশোধিত</span></div>
+        </div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:158px;left:0;right:0;bottom:0;overflow-y:auto;padding:14px 16px 24px;">
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <sc-for list="{{ loans }}" as="l" hint-placeholder-count="2">
+            <div style="background:#fff;border:1px solid #e9ede9;border-radius:18px;padding:15px 16px;box-shadow:0 10px 24px -18px rgba(30,60,40,.5);">
+              <div style="display:flex;align-items:center;gap:11px;">
+                <div style="width:44px;height:44px;border-radius:13px;background:{{ l.tint }};display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{{ l.svg }}</div>
+                <div style="flex:1;"><div class="bn" style="font-weight:700;font-size:15px;color:#28392f;">{{ l.lender }}</div><div class="bn" style="font-weight:500;font-size:11px;color:#9aa89e;margin-top:2px;">{{ l.type }}</div></div>
+                <sc-if value="{{ l.due }}" hint-placeholder-val=""><span class="bn" style="font-weight:700;font-size:10px;color:#fff;background:#F9A825;padding:4px 9px;border-radius:8px;">আজ দিতে হবে</span></sc-if>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;">
+                <div><div class="bn" style="font-weight:500;font-size:11px;color:#9aa89e;">বাকি আছে</div><div class="bn" style="font-weight:700;font-size:21px;color:#D32F2F;margin-top:1px;">{{ l.out }}</div></div>
+                <div style="text-align:right;"><div class="bn" style="font-weight:500;font-size:11px;color:#9aa89e;">পরবর্তী কিস্তি</div><div class="bn" style="font-weight:700;font-size:13px;color:#33423a;margin-top:1px;">{{ l.next }}</div></div>
+              </div>
+              <div style="margin-top:13px;height:8px;border-radius:5px;background:#eef2ef;overflow:hidden;"><div style="height:100%;width:{{ l.pct }}%;border-radius:5px;background:linear-gradient(90deg,var(--brandL,#3aa3d8),var(--brand,#0A6EB4));"></div></div>
+              <div style="display:flex;justify-content:space-between;margin-top:7px;"><span class="bn" style="font-weight:600;font-size:10.5px;color:#5a8a6c;">{{ l.paid }}/{{ l.total }} কিস্তি পরিশোধিত</span><span class="bn" style="font-weight:700;font-size:10.5px;color:var(--brand,#0A6EB4);">{{ l.pct }}%</span></div>
+              <div style="margin-top:13px;background:{{ l.btnBg }};border:1.5px solid {{ l.btnBorder }};border-radius:13px;padding:11px;text-align:center;"><span class="bn" style="font-weight:700;font-size:13.5px;color:{{ l.btnCol }};">কিস্তি পরিশোধ করুন</span></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:14px;background:#fff;border:1.5px dashed #c4d3c9;border-radius:16px;padding:15px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="var(--brand,#0A6EB4)" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="bn" style="font-weight:700;font-size:14px;color:var(--brand,#0A6EB4);">নতুন লোন যোগ করুন</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 12 MORE ============ -->
+<div style="position:absolute;left:964px;top:2700px;width:392px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:grab;">
+    <span class="dkph" style="width:25px;height:25px;border-radius:7px;background:var(--brand,#0A6EB4);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">12</span>
+    <span class="bn" style="font-weight:700;font-size:13.5px;color:#33423a;white-space:nowrap;">আরো</span>
+    <span class="dkph" style="font-weight:600;font-size:10.5px;letter-spacing:.6px;color:#9aa89e;text-transform:uppercase;">More · Settings</span>
+  </div>
+  <div style="width:392px;height:800px;background:#0f1a14;border-radius:52px;padding:12px;box-shadow:0 40px 80px -42px rgba(15,40,25,.55);">
+    <div style="position:relative;width:100%;height:100%;background:#FAFAFA;border-radius:40px;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:20;background:var(--brand,#0A6EB4);border-radius:0 0 22px 22px;padding-bottom:18px;">
+        <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;"><span class="dkph" style="font-weight:700;font-size:13px;">9:41</span><div style="display:flex;gap:5px;align-items:center;"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="6" width="2.6" height="5" rx="1"/><rect x="4" y="4" width="2.6" height="7" rx="1"/><rect x="8" y="2" width="2.6" height="9" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg><div style="width:21px;height:10px;border:1.4px solid rgba(255,255,255,.6);border-radius:3px;padding:1.4px;"><div style="width:80%;height:100%;background:#fff;border-radius:1px;"></div></div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;padding:4px 20px 0;">
+          <div style="width:54px;height:54px;border-radius:17px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M3.8 9 5 5h14l1.2 4z" fill="#fff" opacity=".9"/><rect x="4.4" y="9" width="15.2" height="11" rx="1.2" fill="#fff"/><rect x="9.4" y="13" width="5.2" height="7" rx=".6" fill="var(--brand,#0A6EB4)"/></svg></div>
+          <div style="flex:1;"><div class="bn" style="font-weight:700;font-size:18px;color:#fff;">{{ shopName }}</div><div class="bn" style="font-weight:500;font-size:11.5px;color:rgba(255,255,255,.85);margin-top:2px;">করিম উদ্দিন · ০১৭১২-৩৪৫৬৭৮</div></div>
+          <div style="background:#F9A825;border-radius:9px;padding:5px 10px;"><span class="bn" style="font-weight:700;font-size:10px;color:#fff;">প্রো</span></div>
+        </div>
+      </div>
+
+      <div class="dkscr" style="position:absolute;top:164px;left:0;right:0;bottom:72px;overflow-y:auto;padding:16px 16px 14px;">
+        <div class="bn" style="font-weight:700;font-size:11.5px;color:#9aa89e;letter-spacing:.5px;margin:0 4px 9px;">ব্যবসা</div>
+        <div style="background:#fff;border:1px solid #e9ede9;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px -18px rgba(30,60,40,.45);">
+          <sc-for list="{{ moreBiz }}" as="m" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:13px;padding:13px 15px;border-bottom:1px solid #f1f3f1;">
+              <div style="width:38px;height:38px;border-radius:11px;background:#f4f7f4;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{{ m.svg }}</div>
+              <div style="flex:1;min-width:0;"><div class="bn" style="font-weight:600;font-size:14px;color:#28392f;">{{ m.label }}</div><div class="bn" style="font-weight:500;font-size:11px;color:#9aa89e;margin-top:1px;">{{ m.sub }}</div></div>
+              <sc-if value="{{ m.badge }}" hint-placeholder-val=""><span class="bn" style="font-weight:700;font-size:9.5px;color:var(--brand,#0A6EB4);background:#eafaf3;padding:3px 8px;border-radius:7px;">{{ m.badge }}</span></sc-if>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c2cdc5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+          </sc-for>
+        </div>
+
+        <div class="bn" style="font-weight:700;font-size:11.5px;color:#9aa89e;letter-spacing:.5px;margin:18px 4px 9px;">অ্যাকাউন্ট ও সেটিংস</div>
+        <div style="background:#fff;border:1px solid #e9ede9;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px -18px rgba(30,60,40,.45);">
+          <sc-for list="{{ moreAcct }}" as="m" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:13px;padding:13px 15px;border-bottom:1px solid #f1f3f1;">
+              <div style="width:38px;height:38px;border-radius:11px;background:#f4f7f4;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">{{ m.svg }}</div>
+              <div style="flex:1;min-width:0;"><div class="bn" style="font-weight:600;font-size:14px;color:#28392f;">{{ m.label }}</div><div class="bn" style="font-weight:500;font-size:11px;color:#9aa89e;margin-top:1px;">{{ m.sub }}</div></div>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c2cdc5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="bn" style="font-weight:700;font-size:14px;color:#D32F2F;">লগ আউট</span></div>
+        <div class="bn" style="text-align:center;font-weight:500;font-size:10.5px;color:#b6bdb8;margin-top:4px;">{{ appName }} · সংস্করণ ১.০</div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;bottom:0;height:72px;background:#fff;border-top:1px solid #ebefeb;display:flex;align-items:flex-start;justify-content:space-between;padding:8px 12px 0;z-index:24;">
+        <sc-for list="{{ moreNavL }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+        <div style="width:66px;flex:0 0 auto;"></div>
+        <sc-for list="{{ moreNavR }}" as="n" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;"><svg viewBox="0 0 24 24" width="23" height="23">{{ n.svg }}</svg><span class="bn" style="font-weight:600;font-size:10px;color:{{ n.color }};">{{ n.label }}</span></div></sc-for>
+      </div>
+      <div style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#27a7e1,#1f8fc6);display:flex;align-items:center;justify-content:center;z-index:26;box-shadow:0 14px 26px -10px rgba(31,143,198,.8),0 0 0 5px #fff;"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    </div>
+  </div>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1420,&quot;height&quot;:920},&quot;brandColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0A6EB4&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#0A6EB4&quot;,&quot;#1E8E3E&quot;,&quot;#0E9488&quot;,&quot;#7A4DD0&quot;]},&quot;appName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;আরোপন&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;shopName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;করিম স্টোর&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  // colorful Aropon emoji icons
+  ICONS = {
+    home:'<path d="M12 3 21 11H3Z" fill="#ff6b6b"/><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6" fill="#ffd27d"/><rect x="9.7" y="13.5" width="4.6" height="6.5" rx="1" fill="#b5773a"/><rect x="14" y="6.7" width="2.2" height="3" rx=".5" fill="#ff8a3d"/>',
+    ledger:'<rect x="5" y="3.5" width="13" height="17" rx="2.2" fill="#16b886"/><rect x="5" y="3.5" width="3.4" height="17" rx="1.2" fill="#0f9d72"/><rect x="9.6" y="7.2" width="6" height="1.8" rx=".9" fill="#fff"/><rect x="9.6" y="10.6" width="6" height="1.8" rx=".9" fill="#bdf0db"/><rect x="9.6" y="14" width="4" height="1.8" rx=".9" fill="#bdf0db"/>',
+    settings:'<path d="M19.4 12c0-.5-.05-1-.13-1.5l1.9-1-1.6-2.8-2 .9a7 7 0 0 0-2.6-1.5l-.3-2.1H8.5l-.3 2.1A7 7 0 0 0 5.6 7l-2-.9L2 8.9l1.9 1c-.08.5-.13 1-.13 1.5s.05 1 .13 1.5L2 14l1.6 2.8 2-.9a7 7 0 0 0 2.6 1.5l.3 2.1h3.4l.3-2.1a7 7 0 0 0 2.6-1.5l2 .9L20.4 15l-1.9-1c.08-.5.13-1 .13-1.5z" fill="#7b8aa3"/><circle cx="12" cy="12" r="3.1" fill="#fff"/><circle cx="12" cy="12" r="1.5" fill="#27a7e1"/>',
+    bell:'<path d="M12 3.4a1.6 1.6 0 0 1 1.6 1.6v.5a5.7 5.7 0 0 1 4 5.4c0 4.8 1.9 6.2 1.9 6.2H4.5s1.9-1.4 1.9-6.2a5.7 5.7 0 0 1 4-5.4V5A1.6 1.6 0 0 1 12 3.4Z" fill="#ffc24b"/><path d="M9.8 18.6a2.2 2.2 0 0 0 4.4 0z" fill="#ff8a3d"/><circle cx="17" cy="6.5" r="2.4" fill="#ff5a78"/>',
+    profile:'<circle cx="12" cy="12" r="9" fill="#27a7e1"/><circle cx="12" cy="10" r="3.2" fill="#fff"/><path d="M5.9 18.6a6.1 6.1 0 0 1 12.2 0A9 9 0 0 1 5.9 18.6Z" fill="#fff"/>',
+    income:'<circle cx="12" cy="12" r="9" fill="#16b886"/><path d="M12 7 16.5 13H13.5v4h-3v-4H7.5z" fill="#fff"/>',
+    expense:'<circle cx="12" cy="12" r="9" fill="#ff5a78"/><path d="M12 17 7.5 11H10.5V7h3v4h3z" fill="#fff"/>',
+    profit:'<rect x="2.8" y="4" width="18.4" height="16" rx="3.2" fill="#e7faf2"/><path d="M6 15 10 11l3 2.6L18 8.5" fill="none" stroke="#16b886" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.8 8.5H18v3.2" fill="none" stroke="#16b886" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    cash:'<rect x="2.6" y="6.4" width="18.8" height="11.2" rx="2.4" fill="#16b886"/><circle cx="12" cy="12" r="2.8" fill="#bdf0db"/><circle cx="6" cy="9.2" r="1.1" fill="#7fe0bb"/><circle cx="18" cy="14.8" r="1.1" fill="#7fe0bb"/>',
+    mobilepay:'<rect x="6.4" y="3" width="11.2" height="18" rx="2.8" fill="#2a3550"/><rect x="7.9" y="5.6" width="8.2" height="10.4" rx="1.2" fill="#d8f3ff"/><circle cx="12" cy="10.8" r="2.5" fill="#ffc24b"/><circle cx="12" cy="18.4" r=".9" fill="#5b6b85"/>',
+    wallet:'<rect x="3.4" y="6.4" width="17.2" height="12" rx="2.8" fill="#b07d56"/><path d="M3.4 9.4h17.2" stroke="#8a5f3c" stroke-width="1.4"/><rect x="12.8" y="11" width="7.8" height="4.2" rx="2.1" fill="#8a5f3c"/><circle cx="16.4" cy="13.1" r="1.1" fill="#ffc24b"/>',
+    savings:'<ellipse cx="12" cy="14.6" rx="6.6" ry="2.6" fill="#ffd98a"/><ellipse cx="12" cy="10.6" rx="6.6" ry="2.6" fill="#ffce5e"/><ellipse cx="12" cy="6.6" rx="6.6" ry="2.6" fill="#ffc24b"/><path d="M10.6 6.4h2.8" stroke="#e9a417" stroke-width="1.2" stroke-linecap="round"/>',
+    orders:'<path d="M6 8h12l-1 11.4a1.6 1.6 0 0 1-1.6 1.4H8.6A1.6 1.6 0 0 1 7 19.4z" fill="#27a7e1"/><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="#1f6f99" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="12.4" r="1.1" fill="#fff"/><circle cx="15" cy="12.4" r="1.1" fill="#fff"/>',
+    messages:'<path d="M4.5 6.6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v6.8a2 2 0 0 1-2 2H10l-3.9 3.4v-3.4H6.5a2 2 0 0 1-2-2z" fill="#8b5cf6"/><circle cx="9" cy="11" r="1.2" fill="#fff"/><circle cx="12" cy="11" r="1.2" fill="#fff"/><circle cx="15" cy="11" r="1.2" fill="#fff"/>',
+    customers:'<circle cx="12" cy="7.8" r="3" fill="#ff8a80"/><path d="M7 18c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6z" fill="#27a7e1"/><circle cx="5" cy="10.4" r="2" fill="#ffb74d"/><circle cx="19" cy="10.4" r="2" fill="#16b886"/>',
+    star:'<path d="M12 2.8s4.6 3.6 4.6 8.6a4.6 4.6 0 0 1-9.2 0c0-1.5.6-2.8 1.3-3.7.2 1 .9 1.9 1.8 1.9 0-2.6 1.5-4.8 1.5-6.8z" fill="#ff7a3d"/><path d="M12 21.2a3 3 0 0 0 3-3c0-2-3-4.1-3-4.1s-3 2.1-3 4.1a3 3 0 0 0 3 3z" fill="#ffc24b"/>',
+    upsell:'<circle cx="12" cy="12" r="9" fill="#8b5cf6"/><path d="M12 6.8 16.2 12h-2.7v5.2h-3V12H7.8z" fill="#fff"/><circle cx="18" cy="6.4" r="1.5" fill="#ffc24b"/>',
+    receipt:'<path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z" fill="#eef3f7"/><rect x="9" y="7.2" width="6" height="1.7" rx=".85" fill="#9aabb6"/><rect x="9" y="10.4" width="6" height="1.7" rx=".85" fill="#9aabb6"/><rect x="9" y="13.6" width="4" height="1.7" rx=".85" fill="#27a7e1"/>',
+    inventory:'<path d="M12 3 20.5 7.5 12 12 3.5 7.5z" fill="#d49a5a"/><path d="M3.5 7.5 12 12v9L3.5 16.5z" fill="#b07d56"/><path d="M20.5 7.5 12 12v9l8.5-4.5z" fill="#c98c4a"/><path d="M7.6 5.3 16.2 9.8" stroke="#8a5f3c" stroke-width="1.2"/>',
+    garment:'<path d="M8.6 4.5 5 7 2.6 9.1l2.4 2.9 2-1.4V20h10v-9.4l2 1.4 2.4-2.9L19 7l-3.6-2.5a3.4 3.4 0 0 1-6.8 0z" fill="#27a7e1"/><path d="M8.6 4.5a3.4 3.4 0 0 0 6.8 0" fill="#1f87b8"/>',
+    electronics:'<rect x="3" y="5" width="18" height="12" rx="2.2" fill="#2a3550"/><rect x="4.8" y="6.6" width="14.4" height="8.4" rx="1" fill="#6fc4ec"/><rect x="9" y="19" width="6" height="1.7" rx=".85" fill="#2a3550"/><rect x="11" y="16.8" width="2" height="2.6" fill="#2a3550"/>',
+    grocery:'<path d="M5.2 10.2h13.6l-1.2 7.6a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4z" fill="#ff8a3d"/><rect x="4.4" y="8.2" width="15.2" height="2.6" rx="1.3" fill="#ffb020"/><path d="M8.8 8.2 11 4M15.2 8.2 13 4" stroke="#d96a1f" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+    tag:'<path d="M4 11.6V5.6a1.6 1.6 0 0 1 1.6-1.6h6l8.4 8.4a1.6 1.6 0 0 1 0 2.2l-5.4 5.4a1.6 1.6 0 0 1-2.2 0L4 11.6z" fill="#ff5a78"/><circle cx="8.4" cy="8.4" r="1.6" fill="#fff"/>',
+    warehouse:'<path d="M3.8 9 5 5h14l1.2 4z" fill="#ff6b6b"/><rect x="4.4" y="9" width="15.2" height="11" rx="1.2" fill="#ffd27d"/><rect x="9.4" y="13" width="5.2" height="7" rx=".6" fill="#b5773a"/><rect x="4.4" y="9" width="15.2" height="2.4" fill="#fff" opacity=".45"/>',
+    scooter:'<path d="M5.6 17.4 9 10h4l3 4.6h2l-1.4 2.8" fill="none" stroke="#27a7e1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8.4" width="5.4" height="2" rx="1" fill="#ff5a78"/><circle cx="6.2" cy="17.4" r="2.8" fill="#2a3550"/><circle cx="6.2" cy="17.4" r="1" fill="#cfd8e6"/><circle cx="17.6" cy="17.4" r="2.8" fill="#2a3550"/><circle cx="17.6" cy="17.4" r="1" fill="#cfd8e6"/>',
+    pin:'<path d="M12 21s6.4-5.4 6.4-11A6.4 6.4 0 0 0 5.6 10c0 5.6 6.4 11 6.4 11z" fill="#ff5a78"/><circle cx="12" cy="9.8" r="2.5" fill="#fff"/>',
+    delivered:'<rect x="4.6" y="6.5" width="14.8" height="14" rx="2.4" fill="#16b886"/><path d="M9 6.5V5a3 3 0 0 1 6 0v1.5" fill="none" stroke="#0f9d72" stroke-width="2"/><path d="M8.8 13.6l2.3 2.3 4.3-4.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    book:'<rect x="4" y="4" width="16" height="16" rx="3" fill="#8b5cf6"/><rect x="4" y="4" width="3.6" height="16" rx="1.4" fill="#6d3fd6"/><rect x="10" y="8.5" width="7" height="1.8" rx=".9" fill="#fff"/><rect x="10" y="12" width="7" height="1.8" rx=".9" fill="#d9ccfa"/>',
+    more:'<circle cx="6" cy="12" r="2" fill="#ff8a3d"/><circle cx="12" cy="12" r="2" fill="#27a7e1"/><circle cx="18" cy="12" r="2" fill="#16b886"/>',
+    backup:'<path d="M7 17a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17.5 9.2 3.9 3.9 0 0 1 17 17z" fill="#27a7e1"/><path d="M12 9.5v5M9.7 11.8 12 9.5l2.3 2.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    help:'<circle cx="12" cy="12" r="9" fill="#ffc24b"/><path d="M9.6 9.4a2.4 2.4 0 1 1 3.4 2.4c-.8.4-1 .8-1 1.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.2" fill="#fff"/>',
+    staff:'<circle cx="9" cy="9" r="3.2" fill="#ff8a80"/><path d="M3.4 19c0-3 2.5-5 5.6-5s5.6 2 5.6 5z" fill="#27a7e1"/><circle cx="17.4" cy="10" r="2.4" fill="#16b886"/><path d="M15 19c.1-2.4 1.4-3.9 3.9-3.9 1 0 1.8.2 2.5.6V19z" fill="#0f9d72"/>'
+  };
+  // money palette
+  C = { green:'var(--brand,#0A6EB4)', recv:'#2E7D32', pay:'#D32F2F', amber:'#F9A825', blue:'#27a7e1', ink:'#22332a' };
+
+  svgEl(p, size){ return React.createElement('svg',{viewBox:'0 0 24 24',width:size,height:size,dangerouslySetInnerHTML:{__html:p}}); }
+  inner(p){ return React.createElement('g',{dangerouslySetInnerHTML:{__html:p}}); }
+  shade(hex,p){ const n=parseInt(String(hex).replace('#',''),16); const r=(n>>16)&255,g=(n>>8)&255,b=n&255; const f=(c)=>Math.max(0,Math.min(255,Math.round(p<0?c*(1+p):c+(255-c)*p))); return '#'+[f(r),f(g),f(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+  applyTheme(){ const b=this.props.brandColor||'#0A6EB4'; const root=document.documentElement; root.style.setProperty('--brand',b); root.style.setProperty('--brandD',this.shade(b,-0.14)); root.style.setProperty('--brandDD',this.shade(b,-0.30)); root.style.setProperty('--brandL',this.shade(b,0.24)); }
+  componentDidMount(){ this.applyTheme(); }
+  componentDidUpdate(){ this.applyTheme(); }
+
+  renderVals(){
+    // --- 02 OTP ---
+    const otpDigits = ['৪','৭','২','৯','',''];
+    const otp = otpDigits.map((v,i)=>({ v, bg: v?'#fff':'#f1f4f1', border: i===4?'var(--brand,#0A6EB4)':(v?'#cfe0d4':'#e7ece8') }));
+    const keypad = ['১','২','৩','৪','৫','৬','৭','৮','৯','','০','⌫'];
+
+    // --- 03 setup biz types ---
+    const bizTypes = [
+      {label:'মুদি দোকান', on:true},{label:'ফার্মেসি'},{label:'কাপড়'},{label:'খাবার'},{label:'অন্যান্য'}
+    ].map(b=>({ label:b.label, bg:b.on?'rgba(30,142,62,.1)':'#fff', border:b.on?'var(--brand,#0A6EB4)':'#e7ece8', color:b.on?'var(--brand,#0A6EB4)':'#5c6f63' }));
+
+    // --- 04 HOME ---
+    const snapshot = [
+      {label:'বিক্রি', val:'৳ ৮,৪০০', color:'#2E7D32', divider:true},
+      {label:'ক্রয়',  val:'৳ ৫,০০০', color:'#557163', divider:true},
+      {label:'আদায়', val:'৳ ২,১০০', color:'#2E7D32', divider:true},
+      {label:'খরচ',   val:'৳ ৬৫০',   color:'#D32F2F', divider:false}
+    ];
+    const actions = [
+      {label:'নতুন বিক্রি', key:'orders', bg:'rgba(39,167,225,.1)'},
+      {label:'নতুন ক্রয়',  key:'grocery', bg:'rgba(255,138,61,.12)'},
+      {label:'টাকা আদায়', key:'income', bg:'rgba(22,184,134,.12)'},
+      {label:'নতুন খদ্দের', key:'customers', bg:'rgba(255,138,128,.12)'},
+      {label:'খরচ',       key:'expense', bg:'rgba(255,90,120,.1)'},
+      {label:'স্টক',      key:'inventory', bg:'rgba(180,125,86,.12)'}
+    ].map(a=>({label:a.label, bg:a.bg, svg:this.svgEl(this.ICONS[a.key],27)}));
+    const recent = [
+      {title:'করিম ভাই', sub:'বাকি বিক্রি', amount:'৳ ৩৫০', color:'#2E7D32', time:'এইমাত্র', key:'orders', bg:'#eef7fc', border:'#f0f3f0'},
+      {title:'দোকান ভাড়া', sub:'খরচ · নগদ', amount:'– ৳ ৩,০০০', color:'#D32F2F', time:'১ ঘণ্টা', key:'expense', bg:'#fdeef1', border:'#f0f3f0'},
+      {title:'সালমা বেগম', sub:'টাকা আদায় · বিকাশ', amount:'৳ ২০০', color:'#2E7D32', time:'সকাল', key:'income', bg:'#eafaf3', border:'transparent'}
+    ].map(r=>({...r, svg:this.svgEl(this.ICONS[r.key],19)}));
+    const mkNav=(key,label,active)=>({label, active, svg:this.svgEl(this.ICONS[key],24), color:active?'var(--brand,#0A6EB4)':'#9aa89e'});
+    const homeNavL=[mkNav('home','হোম',true),mkNav('ledger','হিসাব',false)];
+    const homeNavR=[mkNav('inventory','মালামাল',false),mkNav('more','আরো',false)];
+    const acctNavL=[mkNav('home','হোম',false),mkNav('ledger','হিসাব',true)];
+    const acctNavR=[mkNav('inventory','মালামাল',false),mkNav('more','আরো',false)];
+    const invNavL=[mkNav('home','হোম',false),mkNav('ledger','হিসাব',false)];
+    const invNavR=[mkNav('inventory','মালামাল',true),mkNav('more','আরো',false)];
+    const moreNavL=[mkNav('home','হোম',false),mkNav('ledger','হিসাব',false)];
+    const moreNavR=[mkNav('inventory','মালামাল',false),mkNav('more','আরো',true)];
+
+    // --- 05 PARTY LIST ---
+    const parties = [
+      {name:'করিম ভাই', init:'ক', c:'#ff8a3d', bal:'৳ ১,২৫০', col:'#2E7D32', sub:'২ দিন আগে'},
+      {name:'সালমা বেগম', init:'স', c:'#27a7e1', bal:'৳ ৪৮০', col:'#2E7D32', sub:'আজ লেনদেন'},
+      {name:'রহিম মিয়া', init:'র', c:'#8b5cf6', bal:'৳ ৩,২০০', col:'#2E7D32', sub:'৫ দিন আগে'},
+      {name:'নাসির স্টোর', init:'না', c:'#16b886', bal:'৳ ০', col:'#9aa89e', sub:'পরিশোধিত'},
+      {name:'জরিনা খাতুন', init:'জ', c:'#ff5a78', bal:'৳ ৯২০', col:'#2E7D32', sub:'১ সপ্তাহ আগে'},
+      {name:'আব্দুল হক', init:'আ', c:'#ffb74d', bal:'৳ ১,৭৫০', col:'#2E7D32', sub:'৩ দিন আগে'}
+    ];
+
+    // --- 06 LEDGER (করিম ভাই) ---
+    const ledger = [
+      {date:'১৮ জুন', note:'চাল ৫ কেজি · বাকি', type:'দিলাম', amount:'৳ ৩৫০', color:'#D32F2F', bal:'৳ ১,২৫০'},
+      {date:'১৫ জুন', note:'নগদ আদায়', type:'পেলাম', amount:'৳ ৫০০', color:'#2E7D32', bal:'৳ ৯০০'},
+      {date:'১২ জুন', note:'তেল ২ লিটার + ডাল', type:'দিলাম', amount:'৳ ৬০০', color:'#D32F2F', bal:'৳ ১,৪০০'},
+      {date:'১০ জুন', note:'বিকাশে আদায়', type:'পেলাম', amount:'৳ ৩০০', color:'#2E7D32', bal:'৳ ৮০০'},
+      {date:'৮ জুন', note:'বাকি বিক্রি', type:'দিলাম', amount:'৳ ৮০০', color:'#D32F2F', bal:'৳ ১,১০০'}
+    ];
+
+    // --- 07 NEW SALE ---
+    const payMethods = [
+      {label:'নগদ', on:true, c:'#16b886'},
+      {label:'বিকাশ', on:false, c:'#e2136e'},
+      {label:'নগদ (Nagad)', on:false, c:'#ee7325'},
+      {label:'রকেট', on:false, c:'#8c3494'}
+    ].map(m=>({label:m.label, bg:m.on?'rgba(22,184,134,.12)':'#fff', border:m.on?'#16b886':'#e7ece8', color:m.on?'#0f9d72':'#5c6f63', dot:m.c}));
+    const saleKeys = ['১','২','৩','৪','৫','৬','৭','৮','৯','০০','০','⌫'];
+
+    // --- 08 CASHBOOK ---
+    const cashRows = [
+      {title:'নগদ বিক্রি', sub:'১০:৩২ · নগদ', amt:'+ ৳ ১,২০০', col:'#2E7D32', bal:'৳ ৪২,৩৫০', key:'orders', bg:'#eef7fc'},
+      {title:'করিম ভাই', sub:'টাকা আদায় · বিকাশ', amt:'+ ৳ ৫০০', col:'#2E7D32', bal:'৳ ৪১,১৫০', key:'income', bg:'#eafaf3'},
+      {title:'চাল ৫০ কেজি', sub:'রহিম স্টোর · বাকি', amt:'− ৳ ৫,০০০', col:'#D32F2F', bal:'৳ ৪০,৬৫০', key:'grocery', bg:'#fff3e9'},
+      {title:'দোকান ভাড়া', sub:'খরচ · নগদ', amt:'− ৳ ৩,০০০', col:'#D32F2F', bal:'৳ ৪৫,৬৫০', key:'expense', bg:'#fdeef1'},
+      {title:'নগদ বিক্রি', sub:'০৯:১৫ · নগদ', amt:'+ ৳ ৮৫০', col:'#2E7D32', bal:'৳ ৪৮,৬৫০', key:'orders', bg:'#eef7fc'}
+    ].map(r=>({...r, svg:this.svgEl(this.ICONS[r.key],19)}));
+
+    // --- 09 REPORTS ---
+    const bars = [{d:'শনি',h:44},{d:'রবি',h:60},{d:'সোম',h:34},{d:'মঙ্গল',h:72},{d:'বুধ',h:50},{d:'বৃহ',h:90},{d:'শুক্র',h:66}];
+    const topCust = [
+      {name:'করিম ভাই', amt:'৳ ৩,২০০', init:'ক', c:'#ff8a3d'},
+      {name:'সালমা বেগম', amt:'৳ ২,১০০', init:'স', c:'#27a7e1'},
+      {name:'রহিম মিয়া', amt:'৳ ১,৭৫০', init:'র', c:'#8b5cf6'}
+    ];
+
+    // --- 10 INVENTORY ---
+    const products = [
+      {key:'grocery', name:'চাল (মিনিকেট)', qty:'৪৫ কেজি', price:'৳ ৬৫', low:false, bg:'#fff3e9'},
+      {key:'grocery', name:'সয়াবিন তেল', qty:'৮ লিটার', price:'৳ ১৭৫', low:true, bg:'#fff8e9'},
+      {key:'grocery', name:'মসুর ডাল', qty:'২২ কেজি', price:'৳ ১৪০', low:false, bg:'#eafaf3'},
+      {key:'tag', name:'চিনি ১ কেজি', qty:'৩ প্যাকেট', price:'৳ ১২০', low:true, bg:'#fdeef1'},
+      {key:'grocery', name:'লবণ (প্যাকেট)', qty:'৬০ পিস', price:'৳ ৪০', low:false, bg:'#eef7fc'},
+      {key:'garment', name:'গামছা', qty:'১৮ পিস', price:'৳ ৫৫', low:false, bg:'#eef4fb'}
+    ].map(p=>({...p, svg:this.svgEl(this.ICONS[p.key],24), qtyCol:p.low?'#D32F2F':'#5a8a6c'}));
+
+    // --- 11 LOANS ---
+    const loans = [
+      {lender:'ASA সমিতি', type:'এনজিও · সাপ্তাহিক কিস্তি', out:'৳ ৩৮,৪০০', next:'৳ ১,২০০ · ৩০ জুন', paid:34, total:52, pct:65, c:'#8b5cf6', key:'book', due:true},
+      {lender:'ব্র্যাক ব্যাংক', type:'ব্যাংক · মাসিক কিস্তি', out:'৳ ৮৫,০০০', next:'৳ ৪,৫০০ · ৫ জুলাই', paid:8, total:24, pct:33, c:'#27a7e1', key:'savings', due:false}
+    ].map(l=>({...l, svg:this.svgEl(this.ICONS[l.key],26),
+      tint: l.c==='#8b5cf6'?'#f1edfb':'#eaf6fc',
+      btnBg: l.due?'var(--brand,#0A6EB4)':'#f4f7f4',
+      btnBorder: l.due?'var(--brand,#0A6EB4)':'#dfe6e0',
+      btnCol: l.due?'#ffffff':'var(--brand,#0A6EB4)'
+    }));
+
+    // --- 12 MORE ---
+    const moreBiz = [
+      {key:'book', label:'লোন ও কিস্তি', sub:'২টি চলমান লোন', badge:'১ কিস্তি বাকি'},
+      {key:'profit', label:'রিপোর্ট ও লাভ-ক্ষতি', sub:'বিক্রি · খরচ · চার্ট', badge:''},
+      {key:'star', label:'ব্যবসা শিক্ষা', sub:'ভিডিও ও টিপস', badge:'নতুন'},
+      {key:'staff', label:'স্টাফ / সহকারী', sub:'১ জন যুক্ত', badge:''}
+    ].map(m=>({...m, svg:this.svgEl(this.ICONS[m.key],23)}));
+    const moreAcct = [
+      {key:'backup', label:'ব্যাকআপ ও রিস্টোর', sub:'সর্বশেষ: আজ সকাল ৯টা', badge:''},
+      {key:'settings', label:'সেটিংস', sub:'ভাষা · পিন · নোটিফিকেশন', badge:''},
+      {key:'profile', label:'প্রোফাইল', sub:'করিম স্টোর', badge:''},
+      {key:'help', label:'সাহায্য ও সাপোর্ট', sub:'কল / WhatsApp', badge:''}
+    ].map(m=>({...m, svg:this.svgEl(this.ICONS[m.key],23)}));
+
+    const bellIco=this.inner(this.ICONS.bell), cashIco=this.inner(this.ICONS.cash), incomeIco=this.inner(this.ICONS.income), expenseIco=this.inner(this.ICONS.expense);
+    const appName=this.props.appName||'আরোপন';
+    const shopName=this.props.shopName||'করিম স্টোর';
+    return { appName, shopName, otp, keypad, bizTypes, snapshot, actions, recent, homeNavL, homeNavR, parties, ledger, bellIco, cashIco, incomeIco, expenseIco, payMethods, saleKeys, cashRows, bars, topCust, acctNavL, acctNavR, invNavL, invNavR, moreNavL, moreNavR, products, loans, moreBiz, moreAcct };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "আরোপন",
+    "slug": "aropon-rn",
+    "scheme": "aropon",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/branding/logo-lockup.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.antarious.aropon"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A6EB4",
+        "foregroundImage": "./assets/branding/logo-lockup.png"
+      },
+      "package": "com.antarious.aropon"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#000000",
+          "image": "./assets/branding/logo-lockup.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/branding/logo-lockup.png",
+          "color": "#0A6EB4"
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
