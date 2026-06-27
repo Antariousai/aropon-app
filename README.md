@@ -34,7 +34,9 @@ npm run typecheck
 
 ## Manual Supabase Dashboard steps
 
-These cannot be fully automated — complete after first deploy:
+> **CLI 403?** If `supabase link` fails with “access denied”, the logged-in CLI account does not own project `fftblzhaxcoitlyfeznq`. Run `supabase login` with the Antarious org account, or skip CLI and use the **SQL Editor** + **Dashboard hooks** steps below.
+
+These cannot be fully automated — complete before live OTP works:
 
 ### 1. Enable Phone Auth
 - Dashboard → **Authentication** → **Providers** → **Phone** → Enable
