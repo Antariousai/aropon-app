@@ -3,6 +3,18 @@ import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
 
 const BULKSMSBD_URL = "http://bulksmsbd.net/api/smsapi";
 
+function parseBulkSmsSuccess(body: string, status: number): boolean {
+  if (status === 202) return true;
+  try {
+    const json = JSON.parse(body) as { response_code?: number | string; success?: boolean };
+    const code = Number(json.response_code);
+    if (code === 202 || json.success === true) return true;
+  } catch {
+    // plain text / html response
+  }
+  return /\b202\b/.test(body);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
@@ -15,9 +27,16 @@ Deno.serve(async (req: Request) => {
   const apiKey = Deno.env.get("BULKSMSBD_API_KEY");
   const senderId = Deno.env.get("BULKSMSBD_SENDER_ID");
 
-  if (!hookSecret || !apiKey || !senderId) {
-    console.error("Missing required secrets");
-    return new Response(JSON.stringify({ error: "Server misconfigured" }), {
+  if (!hookSecret) {
+    console.error("Missing SEND_SMS_HOOK_SECRET");
+    return new Response(JSON.stringify({ error: "Missing SEND_SMS_HOOK_SECRET" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  if (!apiKey || !senderId) {
+    console.error("Missing BulkSMSBD credentials");
+    return new Response(JSON.stringify({ error: "Missing BulkSMSBD credentials" }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });
@@ -25,7 +44,7 @@ Deno.serve(async (req: Request) => {
 
   const payload = await req.text();
   const headers = Object.fromEntries(req.headers);
-  const wh = new Webhook(hookSecret.replace("v1,whsec_", ""));
+  const wh = new Webhook(hookSecret.replace(/^v1,whsec_/, ""));
 
   let data: { user?: { phone?: string }; sms?: { otp?: string } };
   try {
@@ -63,13 +82,15 @@ Deno.serve(async (req: Request) => {
   });
 
   try {
-    const smsRes = await fetch(`${BULKSMSBD_URL}?${params.toString()}`, {
-      method: "GET",
+    const smsRes = await fetch(`${BULKSMSBD_URL}?json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
     });
     const body = await smsRes.text();
-    console.log("BulkSMSBD response:", smsRes.status, body);
+    console.log("BulkSMSBD", { number, status: smsRes.status, body });
 
-    if (smsRes.status === 202 || body.includes("202")) {
+    if (parseBulkSmsSuccess(body, smsRes.status)) {
       return new Response(JSON.stringify({}), {
         status: 200,
         headers: { "Content-Type": "application/json" },

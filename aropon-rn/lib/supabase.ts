@@ -1,19 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
-import * as SecureStore from 'expo-secure-store';
 import 'react-native-url-polyfill/auto';
+import { normalizeUsername, usernameToAuthEmail } from './authCredentials';
+import { authStorage } from './authStorage';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 
-const SecureStoreAdapter = {
-  getItem: (key: string) => SecureStore.getItemAsync(key),
-  setItem: (key: string, value: string) => SecureStore.setItemAsync(key, value),
-  removeItem: (key: string) => SecureStore.deleteItemAsync(key),
-};
-
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: SecureStoreAdapter,
+    storage: authStorage,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
@@ -28,7 +23,10 @@ export function normalizePhone(phone: string): string {
 }
 
 export async function sendOtp(phone: string) {
-  return supabase.auth.signInWithOtp({ phone: normalizePhone(phone) });
+  return supabase.auth.signInWithOtp({
+    phone: normalizePhone(phone),
+    options: { channel: 'sms' },
+  });
 }
 
 export async function verifyOtp(phone: string, token: string) {
@@ -46,4 +44,39 @@ export async function signOut() {
 export async function getSession() {
   const { data } = await supabase.auth.getSession();
   return data.session;
+}
+
+export async function signInWithUsername(username: string, password: string) {
+  return supabase.auth.signInWithPassword({
+    email: usernameToAuthEmail(username),
+    password,
+  });
+}
+
+export async function isUsernameAvailable(username: string) {
+  const { data, error } = await supabase.rpc('is_username_available', {
+    p_username: normalizeUsername(username),
+  });
+  if (error) throw error;
+  return data === true;
+}
+
+/** After phone OTP verify — attach username + password to the auth user. */
+export async function completeRegistrationCredentials(username: string, password: string) {
+  const normalized = normalizeUsername(username);
+  return supabase.auth.updateUser({
+    email: usernameToAuthEmail(normalized),
+    password,
+    data: { username: normalized },
+  });
+}
+
+export async function fetchProfileUsername(userId: string) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('username')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.username ?? null;
 }

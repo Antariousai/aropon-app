@@ -1,8 +1,12 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { colors, spacing, typography } from '@/constants/theme';
-import { toBnDigits } from '@/utils/bn-numerals';
 
 const KEYS = ['১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '', '০', '⌫'];
+
+const BN_TO_ASCII: Record<string, string> = {
+  '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4',
+  '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9',
+};
 
 interface NumericKeypadProps {
   onKey: (key: string) => void;
@@ -15,7 +19,11 @@ export function NumericKeypad({ onKey }: NumericKeypadProps) {
         <Pressable
           key={i}
           style={[styles.key, !key && styles.keyEmpty]}
-          onPress={() => key && onKey(key === '⌫' ? 'back' : toBnDigits(key))}
+          onPress={() => {
+            if (!key) return;
+            if (key === '⌫') onKey('back');
+            else onKey(BN_TO_ASCII[key] ?? key);
+          }}
           disabled={!key}
         >
           <Text style={styles.keyText}>{key}</Text>

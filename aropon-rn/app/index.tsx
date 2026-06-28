@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import { colors } from '@/constants/theme';
 
 export default function IndexGate() {
-  const { session, business, loading } = useAuth();
+  const { session, profile, business, loading } = useAuth();
 
   if (loading) {
     return (
@@ -14,7 +14,11 @@ export default function IndexGate() {
     );
   }
 
-  if (!session) return <Redirect href="/(auth)/language" />;
-  if (!business) return <Redirect href="/(auth)/business-setup" />;
-  return <Redirect href="/(tabs)" />;
+  if (session && business) {
+    return <Redirect href="/(tabs)" />;
+  }
+
+  if (!session) return <Redirect href="/(auth)/login" />;
+  if (!profile?.username) return <Redirect href="/(auth)/set-credentials" />;
+  return <Redirect href="/(auth)/business-setup" />;
 }

@@ -34,8 +34,8 @@ function TabButton({
   onPress: () => void;
 }) {
   return (
-    <Pressable style={styles.tab} onPress={onPress}>
-      <AroponIcon name={item.icon} size={24} />
+    <Pressable style={[styles.tab, !active && styles.tabInactive]} onPress={onPress}>
+      <AroponIcon name={item.icon} size={30} />
       <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{item.label}</Text>
     </Pressable>
   );
@@ -67,13 +67,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    paddingBottom: spacing.sm,
-    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+    paddingTop: spacing.md,
     alignItems: 'flex-end',
   },
   side: { flex: 1, flexDirection: 'row', justifyContent: 'space-around' },
-  fabSlot: { width: 72, alignItems: 'center' },
-  tab: { alignItems: 'center', gap: 2, minWidth: 56, paddingVertical: 4 },
+  fabSlot: { width: 80, alignItems: 'center' },
+  tab: { alignItems: 'center', gap: 4, minWidth: 60, paddingVertical: 4 },
+  tabInactive: { opacity: 0.55 },
   tabLabel: { ...typography.caption, color: colors.muted },
-  tabLabelActive: { color: colors.brand, fontFamily: typography.sectionTitle.fontFamily },
+  tabLabelActive: { color: colors.brand, fontFamily: typography.sectionTitle.fontFamily, opacity: 1 },
 });

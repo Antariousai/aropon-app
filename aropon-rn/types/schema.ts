@@ -48,6 +48,7 @@ export interface Profile extends BaseEntity {
   language: Language;
   full_name: string | null;
   phone: string | null;
+  username: string | null;
 }
 
 export interface Business extends BaseEntity {
@@ -177,6 +178,15 @@ export interface BusinessInput {
   district: string;
   logo_url?: string | null;
   reminder_sms_template?: string;
+}
+
+export interface LoanInput {
+  lender_name: string;
+  loan_type: string;
+  principal: number;
+  outstanding?: number;
+  total_installments: number;
+  next_due_date?: string | null;
 }
 
 export interface DashboardSummary {

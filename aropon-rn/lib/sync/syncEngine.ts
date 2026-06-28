@@ -9,7 +9,9 @@ const SYNC_TABLES = [
   'products',
   'transactions',
   'loans',
+  'installments',
   'day_closes',
+  'learning_items',
 ] as const;
 
 export type SyncResult = { pushed: number; pulled: number; errors: string[] };

@@ -52,25 +52,28 @@ export const radius = {
 } as const;
 
 export const fonts = {
-  bengaliRegular: 'NotoSansBengali_400Regular',
-  bengaliSemiBold: 'NotoSansBengali_600SemiBold',
-  bengaliBold: 'NotoSansBengali_700Bold',
-  numeral: 'BeVietnamPro_700Bold',
-  latinSemiBold: 'BeVietnamPro_600SemiBold',
-  latinRegular: 'AtkinsonHyperlegible_400Regular',
+  bengaliRegular: 'HindSiliguri_400Regular',
+  bengaliMedium: 'HindSiliguri_500Medium',
+  bengaliSemiBold: 'HindSiliguri_600SemiBold',
+  bengaliBold: 'HindSiliguri_700Bold',
+  numeral: 'HindSiliguri_700Bold',
+  latinSemiBold: 'Outfit_600SemiBold',
+  latinBold: 'Outfit_700Bold',
+  latinExtraBold: 'Outfit_800ExtraBold',
+  latinRegular: 'Outfit_400Regular',
 } as const;
 
 export const typography = {
-  appTitle: { fontFamily: fonts.bengaliBold, fontSize: 27, lineHeight: 34 },
-  screenTitle: { fontFamily: fonts.bengaliBold, fontSize: 18, lineHeight: 24 },
-  sectionTitle: { fontFamily: fonts.bengaliSemiBold, fontSize: 15, lineHeight: 20 },
-  body: { fontFamily: fonts.bengaliRegular, fontSize: 16, lineHeight: 24 },
-  bodySm: { fontFamily: fonts.bengaliRegular, fontSize: 14, lineHeight: 20 },
-  label: { fontFamily: fonts.bengaliSemiBold, fontSize: 13, lineHeight: 18 },
-  caption: { fontFamily: fonts.bengaliRegular, fontSize: 11, lineHeight: 16 },
-  heroAmount: { fontFamily: fonts.numeral, fontSize: 46, lineHeight: 52 },
-  cardAmount: { fontFamily: fonts.numeral, fontSize: 25, lineHeight: 30 },
-  numeralLg: { fontFamily: fonts.numeral, fontSize: 28, lineHeight: 34 },
+  appTitle:    { fontFamily: fonts.bengaliBold,     fontSize: 32, lineHeight: 40 },
+  screenTitle: { fontFamily: fonts.bengaliBold,     fontSize: 22, lineHeight: 30 },
+  sectionTitle:{ fontFamily: fonts.bengaliSemiBold, fontSize: 18, lineHeight: 26 },
+  body:        { fontFamily: fonts.bengaliRegular,  fontSize: 18, lineHeight: 28 },
+  bodySm:      { fontFamily: fonts.bengaliRegular,  fontSize: 16, lineHeight: 24 },
+  label:       { fontFamily: fonts.bengaliSemiBold, fontSize: 15, lineHeight: 22 },
+  caption:     { fontFamily: fonts.bengaliRegular,  fontSize: 13, lineHeight: 20 },
+  heroAmount:  { fontFamily: fonts.numeral,         fontSize: 52, lineHeight: 60 },
+  cardAmount:  { fontFamily: fonts.numeral,         fontSize: 30, lineHeight: 38 },
+  numeralLg:   { fontFamily: fonts.numeral,         fontSize: 34, lineHeight: 42 },
 } as const;
 
 export function shade(hex: string, percent: number): string {

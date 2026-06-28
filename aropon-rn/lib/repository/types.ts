@@ -6,6 +6,7 @@ import type {
   Language,
   LearningItem,
   Loan,
+  LoanInput,
   Party,
   PartyInput,
   Product,
@@ -36,6 +37,7 @@ export interface IDataRepository {
   getTransactions(businessId: string, partyId?: string): Promise<Transaction[]>;
   createTransaction(input: TransactionInput): Promise<Transaction>;
   getLoans(businessId: string, status?: Loan['status']): Promise<Loan[]>;
+  createLoan(businessId: string, input: LoanInput): Promise<Loan>;
   payInstallment(loanId: string, amount: number): Promise<Loan>;
   getDayCloses(businessId: string): Promise<DayClose[]>;
   createDayClose(

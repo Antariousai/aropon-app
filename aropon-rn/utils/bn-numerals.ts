@@ -41,6 +41,26 @@ export function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+const BN_MONTH_LOCATIVE = [
+  'জানুয়ারিতে',
+  'ফেব্রুয়ারিতে',
+  'মার্চে',
+  'এপ্রিলে',
+  'মে মাসে',
+  'জুনে',
+  'জুলাইয়ে',
+  'আগস্টে',
+  'সেপ্টেম্বরে',
+  'অক্টোবরে',
+  'নভেম্বরে',
+  'ডিসেম্বরে',
+] as const;
+
+/** e.g. "জুনে" for use in "জুনে বিক্রি" */
+export function getBnMonthLocative(date = new Date()): string {
+  return BN_MONTH_LOCATIVE[date.getMonth()];
+}
+
 export function nowISO(): string {
   return new Date().toISOString();
 }

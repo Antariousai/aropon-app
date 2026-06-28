@@ -1,0 +1,24 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View, StyleSheet } from 'react-native';
+import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { colors } from '@/constants/theme';
+
+export default function StaffScreen() {
+  const insets = useSafeAreaInsets();
+
+  return (
+    <View style={[styles.root, { paddingBottom: insets.bottom }]}>
+      <ScreenHeader title="স্টাফ" backFallback="/(tabs)/more" />
+      <EmptyState
+        icon="staff"
+        title="শীঘ্রই আসছে"
+        subtitle="স্টাফ ম্যানেজমেন্ট ও অনুমতি পরবর্তী আপডেটে যোগ হবে।"
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.surface },
+});

@@ -9,15 +9,17 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
+import { DashboardSummarySection } from '@/components/home/DashboardSummarySection';
 import { AroponIcon } from '@/components/icons/AroponIcon';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ScreenLoader } from '@/components/ui/ScreenLoader';
 import { TakaAmount } from '@/components/ui/TakaAmount';
 import { Card } from '@/components/ui/Card';
 import { useAuth } from '@/context/AuthContext';
 import { useRepository } from '@/context/RepositoryContext';
 import type { DashboardSummary, Transaction } from '@/types/schema';
 import { brand, colors, spacing, typography } from '@/constants/theme';
-import { formatTaka, toBnDigits } from '@/utils/bn-numerals';
+import { toBnDigits } from '@/utils/bn-numerals';
 
 const QUICK_ACTIONS = [
   { label: 'নতুন বিক্রি', icon: 'orders' as const, route: '/transaction/sale', bg: '#eef7fc' },
@@ -31,22 +33,34 @@ const QUICK_ACTIONS = [
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { business } = useAuth();
+  const { business, session } = useAuth();
   const { repo, syncState, refreshSync } = useRepository();
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
+  const [monthSales, setMonthSales] = useState(0);
   const [recent, setRecent] = useState<Transaction[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    if (!business) return;
+    if (!business) {
+      setSummary(null);
+      setRecent([]);
+      setMonthSales(0);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
     const dash = await repo.getDashboard(business.id);
+    const report = await repo.getReport(business.id, 30);
     const txs = await repo.getTransactions(business.id);
     setSummary(dash);
+    setMonthSales(report.sales);
     setRecent(txs.slice(0, 5));
+    setLoading(false);
   }, [business, repo]);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   const onRefresh = async () => {
@@ -60,59 +74,67 @@ export default function HomeScreen() {
     syncState === 'online' ? colors.syncOnline : syncState === 'pending' ? colors.syncPending : colors.syncOffline;
 
   const today = new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long' });
+  const alertCount =
+    (summary?.dueInstallmentCount ?? 0) + (summary?.lowStockCount ?? 0);
+
+  if (!session || !business) {
+    return null;
+  }
+
+  if (loading && !summary) {
+    return (
+      <View style={[styles.root, { paddingTop: insets.top }]}>
+        <ScreenLoader />
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <View style={styles.appBar}>
-        <View>
-          <Text style={styles.shopName}>{business?.name ?? 'আরোপন'}</Text>
-          <Text style={styles.date}>{today}</Text>
+        <View style={styles.appBarLeft}>
+          <View style={styles.shopLogoTile}>
+            <Text style={styles.shopLogoText}>{(business?.name ?? 'আ').charAt(0)}</Text>
+            <View style={[styles.logoSyncDot, { backgroundColor: syncColor }]} />
+          </View>
+          <View>
+            <Text style={styles.shopName}>{business?.name ?? 'আরোপন'}</Text>
+            <Text style={styles.date}>{today}</Text>
+          </View>
         </View>
-        <View style={styles.appBarRight}>
-          <View style={[styles.syncDot, { backgroundColor: syncColor }]} />
-          <AroponIcon name="bell" size={26} />
-        </View>
+        <Pressable
+          style={styles.bellBtn}
+          onPress={() => router.push('/notifications')}
+          accessibilityLabel="বিজ্ঞপ্তি"
+          hitSlop={8}
+        >
+          <AroponIcon name="bellHeader" size={28} />
+          {alertCount > 0 ? (
+            <View style={styles.bellBadge}>
+              <Text style={styles.bellBadgeText}>
+                {alertCount > 9 ? '৯+' : toBnDigits(alertCount)}
+              </Text>
+            </View>
+          ) : null}
+        </Pressable>
       </View>
 
       <ScrollView
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.brand} />}
       >
-        <LinearGradient colors={[brand.primary, brand.dark, brand.darker]} style={styles.hero}>
-          <Text style={styles.heroLabel}>নগদ আছে</Text>
-          <TakaAmount amount={summary?.cashInHand ?? 0} size="hero" color={colors.white} />
-          <View style={styles.deltaPill}>
-            <Text style={styles.deltaText}>
-              আজ {formatTaka(summary?.todayDelta ?? 0, { showSign: true })}
-            </Text>
-          </View>
-        </LinearGradient>
+        {summary ? (
+          <DashboardSummarySection
+            summary={summary}
+            ownerName={business?.owner_name ?? 'মালিক'}
+            monthSales={monthSales}
+          />
+        ) : null}
 
-        <View style={styles.balanceRow}>
-          <Card style={styles.balanceCard}>
-            <Text style={styles.balanceLabel}>🟢 পাবেন</Text>
-            <TakaAmount amount={summary?.totalReceivable ?? 0} color={colors.receive} size="card" />
-          </Card>
-          <Card style={styles.balanceCard}>
-            <Text style={styles.balanceLabel}>🔴 দিবেন</Text>
-            <TakaAmount amount={summary?.totalPayable ?? 0} color={colors.pay} size="card" />
-          </Card>
+        <View style={styles.sectionHeader}>
+          <AroponIcon name="flash" size={22} />
+          <Text style={styles.sectionTitle}>দ্রুত কাজ</Text>
         </View>
-
-        <Card style={styles.snapshot}>
-          {[
-            { label: 'বিক্রি', val: summary?.todaySales ?? 0, color: colors.receive },
-            { label: 'ক্রয়', val: summary?.todayPurchases ?? 0, color: colors.mutedDark },
-            { label: 'আদায়', val: summary?.todayCollections ?? 0, color: colors.receive },
-            { label: 'খরচ', val: summary?.todayExpenses ?? 0, color: colors.pay },
-          ].map((s, i) => (
-            <View key={s.label} style={[styles.snapItem, i < 3 && styles.snapBorder]}>
-              <Text style={styles.snapLabel}>{s.label}</Text>
-              <TakaAmount amount={s.val} color={s.color} size="sm" />
-            </View>
-          ))}
-        </Card>
-
         <View style={styles.grid}>
           {QUICK_ACTIONS.map((a) => (
             <Pressable
@@ -120,14 +142,14 @@ export default function HomeScreen() {
               style={[styles.actionTile, { backgroundColor: a.bg }]}
               onPress={() => router.push(a.route as never)}
             >
-              <AroponIcon name={a.icon} size={27} />
+              <AroponIcon name={a.icon} size={32} />
               <Text style={styles.actionLabel}>{a.label}</Text>
             </Pressable>
           ))}
         </View>
 
         {(summary?.dueInstallmentCount ?? 0) > 0 ? (
-          <Pressable style={styles.alert}>
+          <Pressable style={styles.alert} onPress={() => router.push('/loans')}>
             <Text style={styles.alertText}>
               ⚠️ {toBnDigits(summary?.dueInstallmentCount ?? 0)}টি কিস্তি আজ পরিশোধের তারিখ
             </Text>
@@ -135,21 +157,25 @@ export default function HomeScreen() {
         ) : null}
 
         <Text style={styles.sectionTitle}>সাম্প্রতিক লেনদেন</Text>
-        {recent.map((tx) => (
-          <Card key={tx.id} style={styles.txRow}>
-            <View style={styles.txLeft}>
-              <AroponIcon name={tx.type === 'expense' ? 'expense' : 'orders'} size={20} />
-              <View>
-                <Text style={styles.txTitle}>{tx.note ?? tx.type}</Text>
-                <Text style={styles.txSub}>{tx.transaction_date}</Text>
+        {recent.length === 0 ? (
+          <EmptyState title="এখনো কোনো লেনদেন নেই" icon="orders" />
+        ) : (
+          recent.map((tx) => (
+            <Card key={tx.id} style={styles.txRow}>
+              <View style={styles.txLeft}>
+                <AroponIcon name={tx.type === 'expense' ? 'expense' : 'orders'} size={20} />
+                <View>
+                  <Text style={styles.txTitle}>{tx.note ?? tx.type}</Text>
+                  <Text style={styles.txSub}>{tx.transaction_date}</Text>
+                </View>
               </View>
-            </View>
-            <TakaAmount
-              amount={tx.amount}
-              color={['sale', 'payment_in'].includes(tx.type) ? colors.receive : colors.pay}
-            />
-          </Card>
-        ))}
+              <TakaAmount
+                amount={tx.amount}
+                color={['sale', 'payment_in'].includes(tx.type) ? colors.receive : colors.pay}
+              />
+            </Card>
+          ))
+        )}
       </ScrollView>
     </View>
   );
@@ -167,29 +193,57 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  appBarLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  shopLogoTile: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: 'rgba(255,255,255,0.25)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  logoSyncDot: {
+    position: 'absolute',
+    top: -2,
+    right: -2,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    borderWidth: 1.5,
+    borderColor: colors.brand,
+  },
+  shopLogoText: { fontFamily: 'HindSiliguri_700Bold', fontSize: 18, color: colors.white },
   shopName: { ...typography.screenTitle, color: colors.white },
   date: { ...typography.bodySm, color: '#ffffffcc' },
-  appBarRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  syncDot: { width: 10, height: 10, borderRadius: 5 },
-  scroll: { padding: spacing.lg, gap: spacing.md, paddingBottom: 100 },
-  hero: { borderRadius: 20, padding: spacing.xl, gap: spacing.sm },
-  heroLabel: { ...typography.body, color: '#ffffffcc' },
-  deltaPill: {
-    alignSelf: 'flex-start',
-    backgroundColor: '#ffffff25',
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderRadius: 20,
-    marginTop: spacing.sm,
+  bellBtn: {
+    position: 'relative',
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  deltaText: { ...typography.bodySm, color: colors.white },
-  balanceRow: { flexDirection: 'row', gap: spacing.md },
-  balanceCard: { flex: 1 },
-  balanceLabel: { ...typography.label, color: colors.mutedDark, marginBottom: spacing.xs },
-  snapshot: { flexDirection: 'row', padding: 0, overflow: 'hidden' },
-  snapItem: { flex: 1, alignItems: 'center', padding: spacing.md },
-  snapBorder: { borderRightWidth: 1, borderRightColor: colors.border },
-  snapLabel: { ...typography.caption, color: colors.muted, marginBottom: 4 },
+  bellBadge: {
+    position: 'absolute',
+    top: 2,
+    right: 2,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: colors.amber,
+    borderWidth: 1.5,
+    borderColor: colors.brand,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 3,
+  },
+  bellBadgeText: {
+    fontFamily: 'Outfit_700Bold',
+    fontSize: 9,
+    color: colors.white,
+    lineHeight: 11,
+  },
+  scroll: { padding: spacing.lg, gap: spacing.md, paddingBottom: 100 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   actionTile: {
     width: '31%',
@@ -209,6 +263,12 @@ const styles = StyleSheet.create({
     borderColor: `${colors.amber}50`,
   },
   alertText: { ...typography.bodySm, color: colors.ink },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginTop: spacing.xs,
+  },
   sectionTitle: { ...typography.sectionTitle, color: colors.ink },
   txRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   txLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, flex: 1 },

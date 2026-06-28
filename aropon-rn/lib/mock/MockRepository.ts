@@ -3,9 +3,11 @@ import type {
   BusinessInput,
   DashboardSummary,
   DayClose,
+  Installment,
   Language,
   LearningItem,
   Loan,
+  LoanInput,
   Party,
   PartyInput,
   Product,
@@ -16,6 +18,7 @@ import type {
 } from '@/types/schema';
 import { todayISO, nowISO, uuid } from '@/utils/bn-numerals';
 import type { IDataRepository, SyncState } from '@/lib/repository/types';
+import { buildDashboard, buildReport } from '@/lib/analytics/reportBuilder';
 
 const MOCK_USER = 'mock-user-001';
 const MOCK_BUSINESS_ID = 'biz-001';
@@ -183,6 +186,7 @@ export class MockRepository implements IDataRepository {
   private products = [...seedProducts];
   private transactions = [...seedTransactions];
   private loans = [...seedLoans];
+  private installments: Installment[] = [];
   private dayCloses: DayClose[] = [];
   private language: Language = 'bn';
   private syncState: SyncState = 'online';
@@ -198,8 +202,9 @@ export class MockRepository implements IDataRepository {
       id: this.profile?.id ?? uuid(),
       user_id: p.user_id,
       language: p.language ?? 'bn',
-      full_name: p.full_name ?? null,
-      phone: p.phone ?? null,
+      full_name: p.full_name ?? this.profile?.full_name ?? null,
+      phone: p.phone ?? this.profile?.phone ?? null,
+      username: p.username ?? this.profile?.username ?? null,
       ...base(),
     };
     return this.profile;
@@ -357,14 +362,50 @@ export class MockRepository implements IDataRepository {
     );
   }
 
+  async createLoan(businessId: string, input: LoanInput) {
+    const loan: Loan = {
+      id: uuid(),
+      business_id: businessId,
+      lender_name: input.lender_name,
+      loan_type: input.loan_type,
+      principal: input.principal,
+      outstanding: input.outstanding ?? input.principal,
+      total_installments: input.total_installments,
+      paid_installments: 0,
+      next_due_date: input.next_due_date ?? todayISO(),
+      status: 'active',
+      ...base(),
+    };
+    this.loans.push(loan);
+    this.syncState = 'pending';
+    return loan;
+  }
+
   async payInstallment(loanId: string, amount: number) {
     const loan = this.loans.find((l) => l.id === loanId);
     if (!loan) throw new Error('Loan not found');
+
+    this.installments.push({
+      id: uuid(),
+      loan_id: loanId,
+      amount,
+      due_date: loan.next_due_date ?? todayISO(),
+      paid_at: nowISO(),
+      is_paid: true,
+      ...base(),
+    });
+
     loan.outstanding = Math.max(0, loan.outstanding - amount);
     loan.paid_installments += 1;
     if (loan.outstanding <= 0) loan.status = 'paid';
+    if (loan.next_due_date) {
+      const next = new Date(`${loan.next_due_date}T12:00:00`);
+      next.setMonth(next.getMonth() + 1);
+      loan.next_due_date = next.toISOString().slice(0, 10);
+    }
     loan.updated_at = nowISO();
     this.business.cash_in_hand -= amount;
+    this.syncState = 'pending';
     return loan;
   }
 
@@ -396,69 +437,27 @@ export class MockRepository implements IDataRepository {
 
   async getDashboard(businessId: string): Promise<DashboardSummary> {
     const parties = await this.getParties(businessId);
-    const receivable = parties.filter((p) => p.balance > 0).reduce((s, p) => s + p.balance, 0);
-    const payable = parties
-      .filter((p) => p.balance < 0)
-      .reduce((s, p) => s + Math.abs(p.balance), 0);
-    const today = todayISO();
-    const txs = this.transactions.filter(
-      (t) => t.business_id === businessId && t.transaction_date === today,
-    );
-    const sum = (type: Transaction['type']) =>
-      txs.filter((t) => t.type === type).reduce((s, t) => s + t.amount, 0);
     const products = await this.getProducts(businessId);
-    const lowStock = products.filter((p) => p.qty <= p.low_stock_threshold).length;
     const loans = await this.getLoans(businessId, 'active');
-    const dueLoans = loans.filter((l) => l.next_due_date === today).length;
-
-    return {
-      cashInHand: this.business.cash_in_hand,
-      totalReceivable: receivable,
-      totalPayable: payable,
-      todaySales: sum('sale'),
-      todayPurchases: sum('purchase'),
-      todayCollections: sum('payment_in'),
-      todayExpenses: sum('expense'),
-      todayDelta: sum('sale') + sum('payment_in') - sum('purchase') - sum('expense'),
-      lowStockCount: lowStock,
-      dueInstallmentCount: dueLoans,
-    };
+    const transactions = this.transactions.filter(
+      (t) => t.business_id === businessId && !t.deleted_at,
+    );
+    return buildDashboard(
+      this.business.cash_in_hand,
+      parties,
+      products,
+      transactions,
+      loans,
+      businessId,
+    );
   }
 
-  async getReport(businessId: string): Promise<ReportSummary> {
-    const txs = this.transactions.filter((t) => t.business_id === businessId);
-    const sales = txs.filter((t) => t.type === 'sale').reduce((s, t) => s + t.amount, 0);
-    const purchases = txs.filter((t) => t.type === 'purchase').reduce((s, t) => s + t.amount, 0);
-    const expenses = txs.filter((t) => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-    const parties = await this.getParties(businessId, 'customer');
-    const topCustomers = parties
-      .filter((p) => p.balance > 0)
-      .sort((a, b) => b.balance - a.balance)
-      .slice(0, 5)
-      .map((p) => ({ name: p.name, amount: p.balance }));
-
-    return {
-      profit: sales - purchases - expenses,
-      sales,
-      purchases,
-      expenses,
-      dailySales: [
-        { label: 'শ', amount: 4200 },
-        { label: 'ম', amount: 5100 },
-        { label: 'ব', amount: 3800 },
-        { label: 'বু', amount: 6200 },
-        { label: 'বৃ', amount: 7400 },
-        { label: 'শু', amount: 8100 },
-        { label: 'র', amount: 8400 },
-      ],
-      expenseBreakdown: [
-        { label: 'ভাড়া', amount: 3000, color: '#D32F2F' },
-        { label: 'বিদ্যুৎ', amount: 850, color: '#0A6EB4' },
-        { label: 'পরিবহন', amount: 450, color: '#F9A825' },
-        { label: 'অন্যান্য', amount: 350, color: '#8B5CF6' },
-      ],
-      topCustomers,
-    };
+  async getReport(businessId: string, rangeDays?: number): Promise<ReportSummary> {
+    const parties = await this.getParties(businessId);
+    const transactions = this.transactions.filter(
+      (t) => t.business_id === businessId && !t.deleted_at,
+    );
+    return buildReport(parties, transactions, businessId, rangeDays ?? 30);
   }
 
   async getLearningItems() {

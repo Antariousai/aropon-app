@@ -27,6 +27,7 @@ async function migrate(database: SQLite.SQLiteDatabase) {
       language TEXT NOT NULL DEFAULT 'bn',
       full_name TEXT,
       phone TEXT,
+      username TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL,
       deleted_at TEXT,
@@ -135,7 +136,45 @@ async function migrate(database: SQLite.SQLiteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_transactions_business ON transactions(business_id);
     CREATE INDEX IF NOT EXISTS idx_transactions_updated ON transactions(updated_at);
     CREATE INDEX IF NOT EXISTS idx_products_business ON products(business_id);
+
+    CREATE TABLE IF NOT EXISTS installments (
+      id TEXT PRIMARY KEY,
+      loan_id TEXT NOT NULL,
+      amount REAL NOT NULL,
+      due_date TEXT NOT NULL,
+      paid_at TEXT,
+      is_paid INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      deleted_at TEXT,
+      sync_status TEXT NOT NULL DEFAULT 'pending'
+    );
+
+    CREATE TABLE IF NOT EXISTS learning_items (
+      id TEXT PRIMARY KEY,
+      title_bn TEXT NOT NULL,
+      title_en TEXT NOT NULL,
+      summary_bn TEXT NOT NULL,
+      summary_en TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'general',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      is_new INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      deleted_at TEXT,
+      sync_status TEXT NOT NULL DEFAULT 'pending'
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_installments_loan ON installments(loan_id);
+    CREATE INDEX IF NOT EXISTS idx_installments_updated ON installments(updated_at);
   `);
+
+  const profileCols = await database.getAllAsync<{ name: string }>(
+    'PRAGMA table_info(profiles)',
+  );
+  if (!profileCols.some((c) => c.name === 'username')) {
+    await database.execAsync('ALTER TABLE profiles ADD COLUMN username TEXT');
+  }
 }
 
 export async function getMeta(key: string): Promise<string | null> {

@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { localRepository } from '@/lib/db/LocalRepository';
+import { appRepository } from '@/lib/repository/appRepository';
+import { isDevSkipAuthEnabled } from '@/lib/devAuth';
+import { mockRepository } from '@/lib/mock/MockRepository';
 import type { IDataRepository, SyncState } from '@/lib/repository/types';
 
 interface RepositoryContextValue {
@@ -12,7 +14,7 @@ const RepositoryContext = createContext<RepositoryContextValue | null>(null);
 
 export function RepositoryProvider({ children }: { children: React.ReactNode }) {
   const [syncState, setSyncState] = useState<SyncState>('offline');
-  const repo = localRepository;
+  const repo = isDevSkipAuthEnabled() ? mockRepository : appRepository;
 
   useEffect(() => {
     repo.init().then(() => setSyncState(repo.getSyncState()));

@@ -38,7 +38,7 @@ export function QuickAddSheet({ visible, onClose }: QuickAddSheetProps) {
               router.push(a.route as never);
             }}
           >
-            <AroponIcon name={a.icon} size={28} />
+            <AroponIcon name={a.icon} size={34} />
             <Text style={styles.rowLabel}>{a.label}</Text>
           </Pressable>
         ))}
@@ -98,9 +98,9 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   fab: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 5,
@@ -111,5 +111,5 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 8,
   },
-  fabIcon: { fontSize: 28, color: colors.white, lineHeight: 32 },
+  fabIcon: { fontSize: 34, color: colors.white, lineHeight: 38 },
 });
