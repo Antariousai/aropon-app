@@ -1,4 +1,4 @@
-# Aropon App (DokanKhata RN)
+# Aropon App 
 
 Bangla-first, offline-first shop ledger mobile app built with **Expo 56 + Supabase + SQLite sync**.
 
