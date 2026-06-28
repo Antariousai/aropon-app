@@ -1,0 +1,14 @@
+{
+  "buildCommand": "cd aropon-rn && npm run vercel-build",
+  "outputDirectory": "aropon-rn/dist",
+  "installCommand": "cd aropon-rn && npm ci",
+  "devCommand": "cd aropon-rn && npx expo start --web",
+  "cleanUrls": true,
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "/"
+    }
+  ]
+}
